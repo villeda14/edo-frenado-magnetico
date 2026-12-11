@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F2ED">
-  <meta name="description" content="Experiencia científica inmersiva sobre corrientes de Foucault y magnetismo.">
-  <title>FOUCAULT — Corrientes y magnetismo</title>
+  <meta name="description" content="Proyecto de Ecuaciones Diferenciales: frenado magnético de un imán en un plano inclinado. Modelo, simulación 3D y datos de Tracker.">
+  <title>Frenado magnético — Proyecto EDO</title>
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <link rel="stylesheet" href="design-system/tokens.css">
   <link rel="stylesheet" href="src/css/main.css">
+  <link rel="stylesheet" href="src/css/edo.css">
 </head>
 <body>
   <aside class="side-nav" aria-label="Navegación de capítulos">
@@ -20,10 +22,11 @@
     </a>
     <nav>
       <a class="nav-link active" href="#inicio"><i></i>Inicio</a>
-      <a class="nav-link" href="#magnetismo"><i></i>Magnetismo</a>
+      <a class="nav-link" href="#magnetismo"><i></i>Experimento</a>
       <a class="nav-link" href="#induccion"><i></i>Inducción</a>
-      <a class="nav-link" href="#experimento"><i></i>Experimento</a>
-      <a class="nav-link" href="#aplicaciones"><i></i>Aplicaciones</a>
+      <a class="nav-link" href="#modelo"><i></i>Modelo</a>
+      <a class="nav-link" href="#experimento"><i></i>Gráficas</a>
+      <a class="nav-link" href="#resultados"><i></i>Resultados</a>
       <a class="nav-link" href="#cierre"><i></i>Conclusiones</a>
     </nav>
     <div class="nav-foot"><span class="tiny-orbit">◎</span><small>MAGNETISMO<br>EN MOVIMIENTO</small></div>
@@ -32,13 +35,13 @@
   <main>
     <section class="scene hero" id="inicio">
       <div class="hero-grid"></div>
-      <div class="topline"><span>FÍSICA</span><b>·</b><span>ELECTROMAGNETISMO</span><span class="topline-rule"></span></div>
+      <div class="topline"><span>ECUACIONES DIFERENCIALES</span><b>·</b><span>NOVIEMBRE 2026</span><span class="topline-rule"></span></div>
       <div class="hero-copy">
-        <p class="eyebrow reveal">INVESTIGACIÓN CIENTÍFICA <span></span></p>
-        <h1 class="reveal">Corrientes de<br><em>Foucault</em></h1>
-        <p class="hero-sub reveal">y Magnetismo</p>
-        <p class="hero-desc reveal">Una exploración visual de la interacción entre los campos magnéticos y los materiales conductores.</p>
-        <a class="button reveal" href="#magnetismo"><span class="button-icon">↘</span> Explorar la experiencia</a>
+        <p class="eyebrow reveal">PROYECTO EDO · FRENADO MAGNÉTICO <span></span></p>
+        <h1 class="reveal">Frenado<br><em>magnético</em></h1>
+        <p class="hero-sub reveal">plano inclinado</p>
+        <p class="hero-desc reveal">Un imán de neodimio baja por un riel de aluminio y las corrientes de Foucault lo frenan. Lo modelamos con una EDO y lo comparamos con datos reales de Tracker.</p>
+        <a class="button reveal" href="#magnetismo"><span class="button-icon">↘</span> Explorar el proyecto</a>
       </div>
       <div class="hero-object" aria-label="Visualización abstracta de un disco metálico y líneas magnéticas">
         <div class="field-rings"></div>
@@ -48,20 +51,20 @@
         <div class="axis"></div>
       </div>
       <div class="hero-bottom">
-        <div><span class="feature-icon">⌁</span><b>Magnetismo</b><small>El motor del fenómeno</small></div>
-        <div><span class="feature-icon">ϟ</span><b>Inducción</b><small>La clave del efecto</small></div>
-        <div><span class="feature-icon">◎</span><b>Movimiento</b><small>La física en acción</small></div>
+        <div><span class="feature-icon">⌁</span><b>Magnetismo</b><small>Imán de neodimio de 2 g</small></div>
+        <div><span class="feature-icon">ϟ</span><b>Inducción</b><small>Corrientes de Foucault</small></div>
+        <div><span class="feature-icon">◎</span><b>Movimiento</b><small>31°, 45° y 60° en Tracker</small></div>
       </div>
       <a class="scroll-cue" href="#magnetismo">Desliza para descubrir más <span>↓</span></a>
     </section>
 
     <section class="scene split-scene" id="magnetismo">
       <div class="section-copy">
-        <p class="chapter">01 / FUNDAMENTOS</p>
-        <h2>El campo<br><em>invisible.</em></h2>
-        <p class="lead">El magnetismo transforma el espacio alrededor de ciertos materiales y corrientes eléctricas.</p>
-        <p class="body-copy">Esta escena está preparada para incorporar la explicación, las fotografías y los diagramas definitivos del informe.</p>
-        <div class="annotation"><span class="annotation-dot"></span><span>DIAGRAMA INTERACTIVO</span></div>
+        <p class="chapter">01 / EL EXPERIMENTO</p>
+        <h2>Un imán<br><em>que cae lento.</em></h2>
+        <p class="lead">Soltamos un imán desde el reposo por un plano de aluminio, en tres ángulos distintos.</p>
+        <p class="body-copy">Primero medimos la fricción: una pieza sin imán, de la misma masa y base, baja a velocidad constante cuando el plano llega a θc = 21°. De ahí sale μk = tan θc.</p>
+        <div class="annotation"><span class="annotation-dot"></span><span>DATOS DEL MONTAJE</span></div>
       </div>
       <div class="visual-panel magnetic-panel">
         <div class="magnetic-photo" role="img" aria-label="Representación abstracta de un imán y limaduras de hierro"></div>
@@ -74,6 +77,7 @@
             <path d="M230 250 C230 175 370 175 370 250 C370 325 230 325 230 250Z"/>
           </g>
         </svg>
+        <div class="vp-chips"><span>θc = 21°</span><span id="mu-chip">μk = 0.384</span><span>m = 2 g</span><span>31° · 45° · 60°</span></div>
         <div class="visual-caption">CAMPO MAGNÉTICO <span>FIG. 01</span></div>
       </div>
     </section>
@@ -82,67 +86,109 @@
       <div class="dark-copy">
         <p class="chapter">02 / INDUCCIÓN</p>
         <h2>Corrientes<br><em>de Foucault.</em></h2>
-        <p>Un cambio en el flujo magnético puede inducir corrientes eléctricas dentro de un conductor.</p>
-        <span class="dark-note">VISUALIZACIÓN CONCEPTUAL · MODELO 3D</span>
+        <p>El imán en movimiento cambia el flujo magnético dentro del aluminio. Eso induce corrientes que crean un campo contrario al movimiento: una fuerza de freno proporcional a la velocidad.</p>
+        <p class="eq-line"><span class="m">F_b=-b\,v</span></p>
+        <span class="dark-note">SIMULACIÓN 3D · DATOS REALES DE b</span>
       </div>
       <div class="three-wrap">
-        <div id="three-stage" aria-label="Modelo 3D interactivo de demostración"></div>
+        <div id="three-stage" aria-label="Simulación 3D del imán bajando por el plano. Arrastra para rotar."></div>
         <div class="three-hint">ARRASTRA PARA ROTAR <span>↗</span></div>
+        <div class="hud3d" aria-live="off"><div><small>t</small><b id="h-t">0.00 s</b></div><div><small>v</small><b id="h-v">0.000 m/s</b></div><div><small>x</small><b id="h-x">0.000 m</b></div></div>
       </div>
-      <div class="dark-callout"><span class="callout-number">02</span><div><b>Explora el fenómeno</b><small>La visualización es conceptual y puede sustituirse por el modelo del experimento.</small></div></div>
+      <div class="dark-callout">
+        <span class="callout-number">θ</span>
+        <div><b>Elige el ángulo</b>
+          <div class="seg dark" role="group" aria-label="Ángulo de la simulación 3D"><button data-a3="31">31°</button><button data-a3="45" class="on">45°</button><button data-a3="60">60°</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene split-scene model-scene" id="modelo">
+      <div class="section-copy">
+        <p class="chapter">03 / EL MODELO</p>
+        <h2>La EDO<br><em>paso a paso.</em></h2>
+        <p class="lead">Una ecuación lineal de primer orden, resuelta con variación de parámetros de Lagrange.</p>
+        <p class="body-copy">Toca cada paso. La solución tiene dos partes: una que se apaga (transitorio) y una constante (estacionario).</p>
+      </div>
+      <div class="chart-card steps-card">
+        <div class="seg" role="tablist" aria-label="Pasos de la solución">
+          <button role="tab" class="on" data-step="0">1 · Fuerzas</button><button role="tab" data-step="1">2 · Homogénea</button><button role="tab" data-step="2">3 · Lagrange</button><button role="tab" data-step="3">4 · v(t)</button><button role="tab" data-step="4">5 · x(t)</button>
+        </div>
+        <div class="step-pane on"><h3>Planteamiento</h3><p>Sobre el imán actúan el peso, la fricción cinética <span class="m">\mu_k mg\cos\theta</span> y el freno magnético <span class="m">bv</span>.</p><div class="eqbox"><span class="m">m\dfrac{dv}{dt}+bv=mg(\sin\theta-\mu_k\cos\theta)</span></div><p>Con <span class="m">k=b/m</span> y <span class="m">A=g(\sin\theta-\mu_k\cos\theta)</span>: <span class="m">v'+kv=A</span>, <span class="m">v(0)=0</span>.</p></div>
+        <div class="step-pane"><h3>Solución homogénea</h3><p>Resolvemos <span class="m">v_h'+kv_h=0</span> por variables separables. Es el <b>estado transitorio</b>.</p><div class="eqbox"><span class="m">v_h(t)=C\,e^{-kt},\qquad \tau=\dfrac1k=\dfrac mb</span></div><p>τ dice qué tan rápido se apaga.</p></div>
+        <div class="step-pane"><h3>Variación de parámetros</h3><p>Proponemos <span class="m">v=C(t)e^{-kt}</span> y sustituimos en la EDO:</p><div class="eqbox"><span class="m">C'(t)=Ae^{kt}\ \Rightarrow\ C(t)=\dfrac Ak e^{kt}+C_1</span></div><p>Entonces <span class="m">v(t)=\dfrac Ak+C_1e^{-kt}</span>. La parte <span class="m">v_p=A/k</span> es el <b>estado estacionario</b>.</p></div>
+        <div class="step-pane"><h3>Velocidad</h3><p>Con <span class="m">v(0)=0</span> sale <span class="m">C_1=-A/k</span>:</p><div class="eqbox"><span class="m">v(t)=v_T\left(1-e^{-t/\tau}\right),\quad v_T=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}</span></div><p>De aquí despejamos <span class="m">b=mA/v_T</span> con la velocidad terminal medida.</p></div>
+        <div class="step-pane"><h3>Posición</h3><p>Integramos con <span class="m">x(0)=0</span>:</p><div class="eqbox"><span class="m">x(t)=v_T\,t-v_T\tau\left(1-e^{-t/\tau}\right)</span></div><p>Para <span class="m">t\gg\tau</span> el movimiento es casi uniforme: <span class="m">x\approx v_T(t-\tau)</span>.</p></div>
+      </div>
     </section>
 
     <section class="scene chart-scene" id="experimento">
       <div class="chart-intro">
-        <p class="chapter">03 / EXPERIMENTO Y RESULTADOS</p>
+        <p class="chapter">04 / DATOS Y MODELO</p>
         <h2>De la teoría<br><em>a la práctica.</em></h2>
-        <p>Una zona preparada para presentar mediciones, resultados y gráficas del experimento real.</p>
+        <p>Los puntos son lo que midió Tracker. La línea naranja es la solución de la EDO. Cambia el ángulo, la variable o mueve b para ver cuánto se ajusta.</p>
+        <div class="readouts">
+          <div><small>v<sub>T</sub></small><b id="ro-vt">—</b></div>
+          <div><small>τ = m/b</small><b id="ro-tau">—</b></div>
+          <div><small>b usado</small><b id="ro-b">—</b></div>
+          <div><small>error RMS</small><b id="ro-rmse">—</b></div>
+        </div>
       </div>
       <div class="chart-card">
-        <div class="chart-head"><div><span class="micro-label">GRÁFICA INTERACTIVA</span><h3>Señal de demostración</h3></div><span class="chart-unit">VALOR RELATIVO</span></div>
-        <svg id="interactive-chart" viewBox="0 0 760 330" role="img" aria-label="Gráfica ilustrativa interactiva">
-          <g class="chart-grid">
-            <path d="M48 30H730 M48 90H730 M48 150H730 M48 210H730 M48 270H730"/>
-            <path d="M48 30V270 M184 30V270 M320 30V270 M456 30V270 M592 30V270 M730 30V270"/>
-          </g>
-          <path class="chart-area" d="M48 150 C90 30 130 30 184 150 S275 270 320 150 S410 30 456 150 S545 270 592 150 S680 30 730 150 L730 270 L48 270Z"/>
-          <path class="chart-line" d="M48 150 C90 30 130 30 184 150 S275 270 320 150 S410 30 456 150 S545 270 592 150 S680 30 730 150"/>
-          <g class="chart-points">
-            <circle tabindex="0" data-value="Punto A · valor ilustrativo" cx="48" cy="150" r="6"/>
-            <circle tabindex="0" data-value="Punto B · valor ilustrativo" cx="184" cy="150" r="6"/>
-            <circle tabindex="0" data-value="Punto C · valor ilustrativo" cx="320" cy="150" r="6"/>
-            <circle tabindex="0" data-value="Punto D · valor ilustrativo" cx="456" cy="150" r="6"/>
-            <circle tabindex="0" data-value="Punto E · valor ilustrativo" cx="592" cy="150" r="6"/>
-            <circle tabindex="0" data-value="Punto F · valor ilustrativo" cx="730" cy="150" r="6"/>
-          </g>
-        </svg>
-        <div class="chart-tooltip" id="chart-tooltip" aria-live="polite">Selecciona un punto para explorar</div>
-        <p class="disclaimer">La curva es únicamente ilustrativa. Sustituir por datos experimentales verificados.</p>
+        <div class="chart-head"><div><span class="micro-label">GRÁFICA INTERACTIVA · TRACKER VS MODELO</span><h3 id="xc-title">Velocidad a 45°</h3></div><span class="chart-unit" id="xc-unit">m/s</span></div>
+        <div class="ctrl-row">
+          <div class="seg" role="group" aria-label="Ángulo"><button data-xa="31">31°</button><button data-xa="45" class="on">45°</button><button data-xa="60">60°</button></div>
+          <div class="seg" role="group" aria-label="Variable"><button data-xv="v" class="on">v(t)</button><button data-xv="x">x(t)</button></div>
+        </div>
+        <svg id="xc" viewBox="0 0 760 330" role="img" aria-label="Gráfica interactiva de datos de Tracker contra el modelo"></svg>
+        <div class="chart-tooltip" id="chart-tooltip" aria-live="polite">Pasa el cursor sobre la gráfica</div>
+        <div class="ctrl-row slider-row">
+          <label for="xc-b">Coeficiente b <output id="xc-bo"></output></label>
+          <input id="xc-b" type="range" min="0.01" max="0.06" step="0.0005" value="0.0289">
+          <button class="mini-btn" id="xc-reset">Usar b medido</button>
+          <label class="chk"><input type="checkbox" id="xc-parts"> Mostrar vₚ y vₕ</label>
+        </div>
+        <p class="disclaimer">Modelo con μk = tan 21° y m = 2 g. Datos: CSV de Tracker de nuestro experimento.</p>
       </div>
     </section>
 
-    <section class="scene applications-scene" id="aplicaciones">
+    <section class="scene applications-scene" id="resultados">
       <div class="applications-heading">
-        <p class="chapter">04 / APLICACIONES</p>
-        <h2>La física<br><em>en movimiento.</em></h2>
+        <p class="chapter">05 / RESULTADOS</p>
+        <h2>Lo que<br><em>medimos.</em></h2>
       </div>
-      <div class="application-grid">
-        <article class="application-card"><span>01</span><div class="app-symbol">↗</div><h3>Transporte</h3><p>Espacio para explicar una aplicación relacionada con sistemas magnéticos.</p></article>
-        <article class="application-card"><span>02</span><div class="app-symbol">◈</div><h3>Seguridad</h3><p>Espacio para incorporar dispositivos y sistemas de frenado electromagnético.</p></article>
-        <article class="application-card"><span>03</span><div class="app-symbol">ϟ</div><h3>Energía</h3><p>Espacio para describir usos industriales y transferencia de energía.</p></article>
+      <div class="application-grid" id="res-cards"></div>
+      <div class="chart-card b-card">
+        <div class="chart-head"><div><span class="micro-label">¿ES CONSTANTE b?</span><h3>Coeficiente b según el ángulo</h3></div><span class="chart-unit">kg/s</span></div>
+        <svg id="bc" viewBox="0 0 760 300" role="img" aria-label="Barras de b por ángulo con incertidumbre"></svg>
+        <div class="b-note" id="b-note"></div>
+      </div>
+      <div class="notes">
+        <article><span class="tag warn">LÍMITE</span><h3>FPS</h3><p>Los videos de 31° y 45° van a ≈ 29 fps; el enunciado pide ≥ 60. Con τ ≈ 60–85 ms el transitorio casi no se resuelve.</p></article>
+        <article><span class="tag warn">LÍMITE</span><h3>v(0) ≠ 0</h3><p>Tracker da 0.18–0.42 m/s en t = 0 por la derivada numérica. Por eso v<sub>T</sub> se ajusta con x(t).</p></article>
+        <article><span class="tag warn">LÍMITE</span><h3>60°</h3><p>La velocidad medida sube a ≈ 0.9 m/s y luego baja a ≈ 0.3 m/s. El ajuste es el peor (R² ≈ 0.60).</p></article>
+        <article><span class="tag">MÉTODO</span><h3>Incertidumbres</h3><p>Incluyen el ajuste, la ventana de tiempo (0.3–1.0 s) y θc = 21° ± 1° (supuesto: falta medirlo varias veces).</p></article>
       </div>
     </section>
 
     <section class="scene closing-scene" id="cierre">
-      <p class="chapter">05 / CIERRE</p>
+      <p class="chapter">06 / CONCLUSIONES</p>
       <div class="closing-orbit"></div>
       <h2>Comprender lo<br><em>invisible.</em></h2>
-      <p>Una experiencia visual para explorar el magnetismo, la inducción y sus aplicaciones.</p>
-      <span class="closing-mark">FOUCAULT / INVESTIGACIÓN CIENTÍFICA</span>
+      <ul class="concl">
+        <li>El modelo lineal reproduce la forma del movimiento: sube rápido y se estabiliza con τ ≈ 60–85 ms.</li>
+        <li>La velocidad terminal crece con el ángulo: ≈ 0.154, 0.295 y 0.387 m/s.</li>
+        <li>b tiende a crecer con el ángulo (≈ 2σ); con una sola corrida por ángulo no podemos asegurar que sea constante.</li>
+      </ul>
+      <p class="team-line">Camila · Miguel · Villeda</p>
+      <span class="closing-mark">FOUCAULT / PROYECTO EDO · NOVIEMBRE 2026</span>
     </section>
   </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="results.js"></script>
   <script type="module" src="src/js/main.js"></script>
 </body>
 </html>
