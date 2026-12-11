@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" role="img" aria-labelledby="title">
+<title id="title">FOUCAULT — Corrientes de Foucault</title>
+<g transform="translate(120 0)">
+  <g fill="none" stroke="#171717" stroke-width="4">
+    <ellipse cx="90" cy="72" rx="76" ry="27" transform="rotate(-8 90 72)"/>
+    <ellipse cx="90" cy="72" rx="59" ry="19" transform="rotate(8 90 72)"/>
+    <ellipse cx="90" cy="72" rx="39" ry="12"/>
+  </g>
+  <path d="M90 9V130" stroke="#F36F0B" stroke-width="8" stroke-linecap="round"/>
+</g>
+<text x="210" y="174" text-anchor="middle" fill="#171717" font-family="Arial,sans-serif" font-size="26" letter-spacing="9">FOUCAULT</text>
+</svg>

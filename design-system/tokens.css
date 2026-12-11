@@ -1,0 +1,53 @@
+:root {
+  /* Color */
+  --color-ivory: #F4F2ED;
+  --color-white: #FFFFFF;
+  --color-graphite: #171717;
+  --color-orange: #F36F0B;
+  --color-orange-deep: #D95B08;
+  --color-copper: #B86A3C;
+  --color-warm-gray: #D9D5CE;
+  --color-muted: #66615B;
+  --color-line: rgba(23, 23, 23, .16);
+
+  /* Typography */
+  --font-display: "Manrope", Arial, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Type scale */
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 2.2vw, 2.25rem);
+  --text-hero: clamp(3.4rem, 8vw, 8.5rem);
+
+  /* Spacing */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 18px 60px rgba(35, 26, 18, .10);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 420ms;
+  --duration-slow: 850ms;
+
+  /* Layout */
+  --nav-width: 188px;
+  --content-max: 1440px;
+}

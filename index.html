@@ -3,217 +3,279 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F2ED">
 <title>Frenado magnético · EDO</title>
-<meta name="description" content="Proyecto de Ecuaciones Diferenciales Ordinarias: frenado magnético de un imán en un plano inclinado. Modelo, simulador interactivo y datos de Tracker.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1216'/%3E%3Cpath d='M6 24 26 12' stroke='%2360a5fa' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='16' r='3.5' fill='%23f87171'/%3E%3C/svg%3E">
+<meta name="description" content="Proyecto de EDO: un imán de neodimio frenado por corrientes de Foucault en un plano inclinado. Modelo, 3D interactivo y datos de Tracker.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="design-system/tokens.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="navbar">
-  <div class="container nav">
-    <a class="brand" href="#inicio">EDO · Frenado magnético</a>
-    <button class="btn btn-ghost btn-icon menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
-    <nav id="links" class="nav-links" aria-label="Secciones">
-      <a href="#montaje">Montaje</a><a href="#modelo">Modelo</a><a href="#simulador">Simulador</a><a href="#resultados">Resultados</a><a href="#revision">Revisión</a><a href="#equipo">Equipo</a>
-    </nav>
-  </div>
-</header>
+<div class="cursor" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<aside class="side-nav" aria-label="Capítulos">
+  <a class="brand" href="#inicio" aria-label="Ir al inicio"><img src="brand/logo-symbol.svg" alt="" class="brand-mark"><span>EDO · 2026</span></a>
+  <nav>
+    <a class="nav-link active" href="#inicio"><i></i>Inicio</a>
+    <a class="nav-link" href="#idea"><i></i>La idea</a>
+    <a class="nav-link" href="#descenso"><i></i>El descenso</a>
+    <a class="nav-link" href="#modelo"><i></i>La EDO</a>
+    <a class="nav-link" href="#simulador"><i></i>Simulador</a>
+    <a class="nav-link" href="#resultados"><i></i>Resultados</a>
+    <a class="nav-link" href="#revision"><i></i>Revisión</a>
+    <a class="nav-link" href="#equipo"><i></i>Equipo</a>
+  </nav>
+  <div class="nav-foot"><small>← → saltan<br>entre escenas</small></div>
+</aside>
 
 <main id="main">
-<section class="hero" id="inicio">
-  <div class="container">
-    <span class="badge">Ecuaciones Diferenciales Ordinarias · Interciclo Nov 2026</span>
-    <h1>Un imán que se frena<br>solo con una EDO.</h1>
-    <p class="lead">Un imán de neodimio baja por un riel de aluminio. Las corrientes de Foucault lo frenan con una fuerza proporcional a su velocidad. Resolvemos <span class="m">m\,\dot v + b\,v = mg(\sin\theta-\mu_k\cos\theta)</span> y la comparamos con datos reales de Tracker.</p>
-    <div class="stage" id="stage" aria-label="Simulación 3D del imán bajando por el plano inclinado. Arrastra para rotar la vista.">
-      <canvas id="three"></canvas>
-      <div class="hud" aria-live="off">
+
+<!-- ============ INICIO ============ -->
+<section class="scene hero" id="inicio" data-scene>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="topline"><span>FÍSICA</span><b>·</b><span>ECUACIONES DIFERENCIALES</span><span class="topline-rule"></span></div>
+  <div class="hero-copy">
+    <p class="eyebrow">PROYECTO INTERCICLO · NOV 2026 <span></span></p>
+    <h1><span class="line">Un imán,</span><span class="line">un riel y una</span><span class="line"><em>EDO.</em></span></h1>
+    <p class="hero-sub">frenado magnético</p>
+    <p class="hero-desc">Soltamos un imán de neodimio por un plano de aluminio y lo vimos frenarse solo. Aquí está la ecuación que lo explica.</p>
+    <a class="button" href="#idea"><span class="button-icon">↘</span> Empezar</a>
+  </div>
+  <figure class="hero-art" aria-label="Disco metálico con anillos de cobre y líneas de campo">
+    <img src="assets/hero-disc.webp" alt="" width="900" height="760" fetchpriority="high">
+  </figure>
+  <div class="hero-bottom">
+    <div><b data-count="21" data-suffix="°">21°</b><small>ángulo crítico θc</small></div>
+    <div><b data-count="2" data-suffix=" g">2 g</b><small>masa del imán</small></div>
+    <div><b data-count="3">3</b><small>ángulos probados</small></div>
+  </div>
+  <div class="sticker s1">¡se frena<br>solo!</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>m·dv/dt + b·v = m·g·(sinθ − μ·cosθ)</span><i>◎</i><span>v(t) = v<sub>T</sub>(1 − e<sup>−t/τ</sup>)</span><i>◎</i><span>corrientes de Foucault</span><i>◎</i><span>transitorio + estacionario</span><i>◎</i><span>m·dv/dt + b·v = m·g·(sinθ − μ·cosθ)</span><i>◎</i><span>v(t) = v<sub>T</sub>(1 − e<sup>−t/τ</sup>)</span><i>◎</i><span>corrientes de Foucault</span><i>◎</i><span>transitorio + estacionario</span><i>◎</i></div></div>
+
+<!-- ============ IDEA (scroll horizontal) ============ -->
+<section class="hscroll" id="idea" data-scene>
+  <div class="hpin">
+    <p class="chapter hchap">01 / LA IDEA <span class="hint-scroll">sigue bajando →</span></p>
+    <div class="htrack">
+      <article class="hpanel">
+        <div class="hcopy"><h2>Un imán<br>que cae <em>lento.</em></h2><p class="lead">Un imán que se mueve cerca de un metal no magnético cambia el flujo en el metal.</p></div>
+        <div class="himg"><img src="assets/rings.webp" alt="Anillos de cobre girando alrededor de un disco metálico" loading="lazy"></div>
+      </article>
+      <article class="hpanel dark">
+        <div class="hcopy"><h2>Nacen <em>corrientes</em><br>de Foucault.</h2><p class="lead">Son remolinos de corriente dentro del aluminio. Crean un campo que se opone al movimiento.</p><p class="body-copy">Mueve el mouse sobre la animación: el remolino sigue al imán.</p></div>
+        <canvas id="eddy" class="himg eddy" aria-label="Animación de corrientes de Foucault bajo un imán que se mueve" role="img"></canvas>
+      </article>
+      <article class="hpanel">
+        <div class="hcopy"><h2>El freno <em>depende</em><br>de la velocidad.</h2><p class="lead">A velocidades bajas, la fuerza es proporcional a v.</p><p class="eq-big"><span class="m">F_b=-b\,v</span></p><p class="body-copy">Más rápido, más freno. Por eso el imán termina bajando a velocidad constante.</p></div>
+        <div class="himg fbd">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Diagrama de fuerzas sobre el imán en el plano">
+            <g id="fbd-g" transform="translate(200 170) rotate(-30)">
+              <rect x="-170" y="18" width="340" height="14" rx="4" fill="#171717"/>
+              <rect x="-22" y="-22" width="44" height="40" rx="8" fill="#B86A3C"/>
+              <rect x="-22" y="-22" width="44" height="12" rx="6" fill="#F36F0B"/>
+              <line x1="0" y1="-2" x2="-70" y2="-2" stroke="#171717" stroke-width="3"/><path d="M-70 -2l9-5v10z" fill="#171717" transform="translate(-2 0)"/>
+              <text x="-102" y="-8" class="fl">fk + b·v</text>
+              <line x1="0" y1="-2" x2="62" y2="-2" stroke="#F36F0B" stroke-width="3"/><path d="M62 -2l-9-5v10z" fill="#F36F0B" transform="translate(10 0)"/>
+              <text x="40" y="-10" class="fl o">mg·sinθ</text>
+            </g>
+            <line x1="200" y1="168" x2="200" y2="258" stroke="#66615B" stroke-width="2" stroke-dasharray="4 4"/><path d="M200 262l-5-9h10z" fill="#66615B"/>
+            <text x="210" y="256" class="fl">mg</text>
+          </svg>
+          <label class="mini">Inclina el plano <output id="fbd-o">30°</output><input id="fbd-a" type="range" min="10" max="70" value="30" aria-label="Ángulo del diagrama de fuerzas"></label>
+        </div>
+      </article>
+      <article class="hpanel">
+        <div class="hcopy"><h2>El <em>montaje.</em></h2>
+          <div class="chips"><span>θc = 21°</span><span id="mu-chip">μk = 0.384</span><span>m = 2 g</span><span>31° · 45° · 60°</span></div>
+          <ol class="steps"><li>Pieza sin imán: se inclina hasta que baja a velocidad constante → <span class="m">\mu_k=\tan\theta_c</span></li><li>El imán se suelta desde el reposo en 3 ángulos.</li><li>Video a Tracker → tablas x(t) y v(t).</li></ol></div>
+        <div class="himg slot" data-slot="montaje"><img src="media/montaje.jpg" alt="Foto del montaje experimental" onerror="this.parentNode.classList.add('empty');this.remove()"><div class="slot-hint"><b>Tu foto del montaje</b><span>Guárdala como <code>media/montaje.jpg</code></span></div></div>
+      </article>
+      <article class="hpanel dark">
+        <div class="hcopy"><h2>El <em>video</em> y<br>Tracker.</h2><p class="lead">Aquí va el clip del experimento y la captura de Tracker siguiendo al imán.</p></div>
+        <div class="himg slot" data-slot="tracker"><video src="media/experimento.mp4" controls playsinline muted preload="none" onerror="this.parentNode.classList.add('empty');this.remove()"></video><div class="slot-hint"><b>Tu clip o captura</b><span>Guarda el video como <code>media/experimento.mp4</code></span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESCENSO 3D ============ -->
+<section class="scene3d" id="descenso" data-scene>
+  <div class="pin3d">
+    <div class="d-copy">
+      <p class="chapter">02 / EL DESCENSO</p>
+      <h2>Desliza<br>y <em>suelta</em><br>el imán.</h2>
+      <p class="lead">El scroll controla el tiempo. Mira cómo acelera al inicio y luego se estabiliza.</p>
+      <div class="tabs" role="group" aria-label="Elegir experimento">
+        <button class="tab" data-a="31">31°</button><button class="tab on" data-a="45">45°</button><button class="tab" data-a="60">60°</button>
+      </div>
+      <button class="btn" id="autoplay">▶ Reproducir solo</button>
+    </div>
+    <div class="stage3d">
+      <canvas id="three" aria-label="Escena 3D del imán bajando por el plano. Arrastra para rotar."></canvas>
+      <div class="hud">
         <div><small>t</small><b id="h-t">0.00 s</b></div>
         <div><small>v</small><b id="h-v">0.000 m/s</b></div>
         <div><small>x</small><b id="h-x">0.000 m</b></div>
       </div>
-      <div class="stage-ctl">
-        <label>Ángulo θ <output id="o-ang">45°</output>
-          <input type="range" id="ang" min="25" max="70" step="1" value="45"></label>
-        <label>Velocidad <output id="o-spd">1×</output>
-          <input type="range" id="spd" min="0.1" max="2" step="0.1" value="1"></label>
-        <button class="btn btn-primary btn-sm" id="replay">Soltar de nuevo</button>
+      <div class="vbar" aria-hidden="true"><span>v / v<sub>T</sub></span><div><i id="vbar"></i></div></div>
+      <div class="three-hint">ARRASTRA PARA ROTAR ↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDO (pin + pasos) ============ -->
+<section class="steps-scene" id="modelo" data-scene>
+  <div class="pin-steps">
+    <div class="ps-left">
+      <p class="chapter">03 / LA EDO</p>
+      <div class="ps-count"><b id="ps-n">1</b><span>/ 5</span></div>
+      <div class="ps-stack" id="ps-stack">
+        <div class="ps-item on"><h2>Las fuerzas<br><em>en juego.</em></h2><p class="lead">Peso, fricción y freno magnético. Con ellas escribimos la EDO.</p><div class="eq"><span class="m">m\dfrac{dv}{dt}+bv=mg(\sin\theta-\mu_k\cos\theta)</span></div></div>
+        <div class="ps-item"><h2>Lo que<br><em>se apaga.</em></h2><p class="lead">Solución homogénea: <span class="m">v_h'+kv_h=0</span>. Es el estado transitorio.</p><div class="eq"><span class="m">v_h=C\,e^{-kt},\quad \tau=\dfrac1k=\dfrac mb</span></div></div>
+        <div class="ps-item"><h2>Lagrange,<br><em>el truco.</em></h2><p class="lead">Variación de parámetros: <span class="m">v_p=C(t)e^{-kt}</span> con <span class="m">C'=Ae^{kt}</span>.</p><div class="eq"><span class="m">v=\dfrac Ak+C_1e^{-kt}</span></div></div>
+        <div class="ps-item"><h2>Con v(0)=0<br><em>queda…</em></h2><p class="lead">La parte constante es el estado estacionario.</p><div class="eq"><span class="m">v(t)=v_T\left(1-e^{-t/\tau}\right),\ \ v_T=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}</span></div></div>
+        <div class="ps-item"><h2>Y la<br><em>posición.</em></h2><p class="lead">Integramos una vez más con x(0)=0.</p><div class="eq"><span class="m">x(t)=v_T t-v_T\tau\left(1-e^{-t/\tau}\right)</span></div></div>
       </div>
     </div>
-    <p class="muted hint">Arrastra la escena para rotarla. La física del imán usa el modelo con b ≈ 0.028 kg/s.</p>
+    <figure class="ps-chart card"><figcaption id="ps-cap">Fuerzas sobre el imán</figcaption><canvas id="c-steps" role="img" aria-label="Gráfica que se construye paso a paso con la solución de la EDO"></canvas>
+      <div class="ps-dots" id="ps-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></figure>
   </div>
 </section>
 
-<section class="section" id="montaje">
-  <div class="container">
-    <h2>1 · Montaje y medidas</h2>
-    <p class="muted">Opción 1 del proyecto: frenado magnético en un plano inclinado.</p>
-    <div class="grid stats">
-      <article class="card stat"><small>Ángulo crítico</small><b>θc = 21°</b><span class="muted">la pieza no magnética baja a velocidad constante</span></article>
-      <article class="card stat"><small>Fricción cinética</small><b id="mu-val">μk = 0.384</b><span class="muted">μk = tan(21°)</span></article>
-      <article class="card stat"><small>Masa del imán</small><b>m = 2 g</b><span class="muted">0.002 kg</span></article>
-      <article class="card stat"><small>Ángulos de prueba</small><b>31° · 45° · 60°</b><span class="muted">todos mayores que θc</span></article>
-    </div>
-    <div class="grid two">
-      <article class="card"><h3>Pasos del experimento</h3>
-        <ol class="steps">
-          <li>Plataforma de ángulo ajustable con riel de aluminio.</li>
-          <li>Pieza no magnética de igual masa y base (fieltro): se inclina hasta que baja a velocidad constante → <span class="m">\mu_k=\tan\theta_c</span>.</li>
-          <li>Se suelta el imán desde el reposo (<span class="m">x(0)=0,\ v(0)=0</span>) en tres ángulos.</li>
-          <li>Video perpendicular al plano → Tracker → tablas <span class="m">x(t)</span> y <span class="m">v(t)</span></li>
-        </ol></article>
-      <article class="card"><h3>Por qué se frena</h3>
-        <p>El imán en movimiento cambia el flujo magnético en el aluminio. Eso induce corrientes de Foucault que crean un campo opuesto al movimiento. A velocidades bajas la fuerza resultante es proporcional a la velocidad:</p>
-        <p class="eq"><span class="m">F_b=-b\,v</span></p>
-        <p class="muted">El proyecto nos pide validar si <b>b</b> es realmente constante al cambiar el ángulo.</p></article>
-    </div>
+<!-- ============ SIMULADOR ============ -->
+<section class="scene sim-scene" id="simulador" data-scene>
+  <div class="sim-head">
+    <p class="chapter">04 / SIMULADOR</p>
+    <h2>Juega con<br>la <em>ecuación.</em></h2>
+    <p class="lead">Mueve los sliders. Los botones cargan nuestros datos reales de Tracker.</p>
   </div>
-</section>
-
-<section class="section alt" id="modelo">
-  <div class="container">
-    <h2>2 · Modelo y solución por Lagrange</h2>
-    <p class="muted">Toca cada paso para abrirlo.</p>
-    <div class="acc">
-      <details open><summary>Paso 1 · Diagrama de cuerpo libre y EDO</summary>
-        <p>Sobre el imán actúan: peso (componente <span class="m">mg\sin\theta</span> a favor del plano), fricción cinética <span class="m">\mu_k mg\cos\theta</span> y frenado <span class="m">bv</span>, ambas en contra.</p>
-        <p class="eq"><span class="m">m\dfrac{dv}{dt}+bv=mg(\sin\theta-\mu_k\cos\theta)</span></p>
-        <p>Dividimos entre <span class="m">m</span> y definimos <span class="m">k=b/m</span>, <span class="m">A=g(\sin\theta-\mu_k\cos\theta)</span>:</p>
-        <p class="eq"><span class="m">v'+kv=A,\qquad v(0)=0</span></p></details>
-      <details><summary>Paso 2 · Solución homogénea</summary>
-        <p>Resolvemos <span class="m">v_h'+kv_h=0</span> (separable):</p>
-        <p class="eq"><span class="m">v_h(t)=C\,e^{-kt}</span></p>
-        <p>Es el <b>estado transitorio</b>: desaparece con constante de tiempo <span class="m">\tau=1/k=m/b</span>.</p></details>
-      <details><summary>Paso 3 · Variación de parámetros (Lagrange)</summary>
-        <p>Proponemos <span class="m">v_p=C(t)e^{-kt}</span>. Al sustituir en la EDO:</p>
-        <p class="eq"><span class="m">C'(t)e^{-kt}=A\ \Rightarrow\ C'(t)=Ae^{kt}\ \Rightarrow\ C(t)=\dfrac{A}{k}e^{kt}+C_1</span></p>
-        <p>Entonces</p>
-        <p class="eq"><span class="m">v(t)=\dfrac{A}{k}+C_1e^{-kt}</span></p>
-        <p>La parte constante <span class="m">v_p=A/k</span> es el <b>estado estacionario</b>.</p></details>
-      <details><summary>Paso 4 · Condición inicial y velocidad terminal</summary>
-        <p><span class="m">v(0)=0\Rightarrow C_1=-A/k</span>. Por tanto</p>
-        <p class="eq"><span class="m">v(t)=v_T\left(1-e^{-kt}\right),\qquad v_T=\dfrac{A}{k}=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}</span></p>
-        <p>De aquí sale <span class="m">b=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{v_T}</span>, que usamos con la velocidad terminal medida.</p></details>
-      <details><summary>Paso 5 · Posición</summary>
-        <p>Integramos con <span class="m">x(0)=0</span>:</p>
-        <p class="eq"><span class="m">x(t)=v_T\,t-v_T\tau\left(1-e^{-t/\tau}\right)</span></p>
-        <p>Para <span class="m">t\gg\tau</span> el movimiento es casi uniforme: <span class="m">x\approx v_T(t-\tau)</span>.</p></details>
-    </div>
+  <div class="presets" role="group" aria-label="Cargar experimento">
+    <button class="pill" data-preset="31">Experimento 31°</button>
+    <button class="pill" data-preset="45">Experimento 45°</button>
+    <button class="pill" data-preset="60">Experimento 60°</button>
+    <button class="pill" data-preset="free">Modo libre</button>
   </div>
-</section>
-
-<section class="section" id="simulador">
-  <div class="container">
-    <h2>3 · Simulador interactivo</h2>
-    <p class="muted">Mueve los parámetros y mira cómo cambian el transitorio y la velocidad terminal. Los botones cargan nuestros datos reales de Tracker.</p>
-    <div class="presets" role="group" aria-label="Cargar experimento">
-      <button class="btn btn-secondary btn-sm" data-preset="31">Experimento 31°</button>
-      <button class="btn btn-secondary btn-sm" data-preset="45">Experimento 45°</button>
-      <button class="btn btn-secondary btn-sm" data-preset="60">Experimento 60°</button>
-      <button class="btn btn-ghost btn-sm" data-preset="free">Modo libre</button>
-    </div>
-    <div class="sim">
-      <form class="card controls" onsubmit="return false">
-        <div class="field"><label class="label" for="s-ang">Ángulo θ: <output id="so-ang"></output></label><input id="s-ang" type="range" min="22" max="75" step="0.5" value="45"></div>
-        <div class="field"><label class="label" for="s-b">Coeficiente b: <output id="so-b"></output></label><input id="s-b" type="range" min="0.005" max="0.08" step="0.0005" value="0.0286"></div>
-        <div class="field"><label class="label" for="s-mu">Fricción μk: <output id="so-mu"></output></label><input id="s-mu" type="range" min="0" max="0.6" step="0.005" value="0.384"></div>
-        <div class="field"><label class="label" for="s-m">Masa m: <output id="so-m"></output></label><input id="s-m" type="range" min="1" max="10" step="0.5" value="2"></div>
-        <label class="check"><input type="checkbox" id="s-exp" checked> Mostrar datos de Tracker (si hay preset)</label>
-        <label class="check"><input type="checkbox" id="s-parts" checked> Mostrar vp y vh (estacionario y transitorio)</label>
-        <div class="readout">
-          <div><small>v<sub>T</sub> (terminal)</small><b id="r-vt"></b></div>
-          <div><small>τ = m/b</small><b id="r-tau"></b></div>
-          <div><small>A = g(sinθ − μcosθ)</small><b id="r-a"></b></div>
-          <div><small>t al 95 % de v<sub>T</sub></small><b id="r-t95"></b></div>
-        </div>
-        <p class="warn" id="r-warn" hidden>Con estos valores sin θ ≤ μ cos θ: el imán no se mueve (θ ≤ θc).</p>
-      </form>
-      <div class="charts">
-        <figure class="card chart"><figcaption>Velocidad v(t)</figcaption><canvas id="c-v" role="img" aria-label="Gráfica de velocidad contra tiempo"></canvas></figure>
-        <figure class="card chart"><figcaption>Posición x(t)</figcaption><canvas id="c-x" role="img" aria-label="Gráfica de posición contra tiempo"></canvas></figure>
+  <div class="sim">
+    <form class="card controls" onsubmit="return false">
+      <div class="field"><label class="label" for="s-ang">Ángulo θ <output id="so-ang"></output></label><input id="s-ang" type="range" min="22" max="75" step="0.5" value="45"></div>
+      <div class="field"><label class="label" for="s-b">Coeficiente b <output id="so-b"></output></label><input id="s-b" type="range" min="0.005" max="0.08" step="0.0005" value="0.0286"></div>
+      <div class="field"><label class="label" for="s-mu">Fricción μk <output id="so-mu"></output></label><input id="s-mu" type="range" min="0" max="0.6" step="0.005" value="0.384"></div>
+      <div class="field"><label class="label" for="s-m">Masa m <output id="so-m"></output></label><input id="s-m" type="range" min="1" max="10" step="0.5" value="2"></div>
+      <label class="check"><input type="checkbox" id="s-exp" checked> Datos de Tracker</label>
+      <label class="check"><input type="checkbox" id="s-parts" checked> Mostrar vₚ y vₕ</label>
+      <div class="readout">
+        <div><small>v<sub>T</sub> terminal</small><b id="r-vt"></b></div>
+        <div><small>τ = m/b</small><b id="r-tau"></b></div>
+        <div><small>A = g(sinθ − μcosθ)</small><b id="r-a"></b></div>
+        <div><small>t al 95 % de v<sub>T</sub></small><b id="r-t95"></b></div>
       </div>
+      <p class="warn" id="r-warn" hidden>Con estos valores el imán no se mueve (θ ≤ θc).</p>
+    </form>
+    <div class="charts">
+      <figure class="card chart"><figcaption>Velocidad v(t)</figcaption><canvas id="c-v" role="img" aria-label="Gráfica de velocidad"></canvas></figure>
+      <figure class="card chart"><figcaption>Posición x(t)</figcaption><canvas id="c-x" role="img" aria-label="Gráfica de posición"></canvas></figure>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="resultados">
-  <div class="container">
-    <h2>4 · Resultados: datos vs. modelo</h2>
-    <div class="tabs" role="tablist" aria-label="Ángulo">
-      <button role="tab" class="tab" data-a="31" aria-selected="false">31°</button>
-      <button role="tab" class="tab" data-a="45" aria-selected="true">45°</button>
-      <button role="tab" class="tab" data-a="60" aria-selected="false">60°</button>
-    </div>
-    <div class="grid two">
-      <figure class="card chart"><figcaption>v(t): Tracker vs. modelo</figcaption><canvas id="r-cv" role="img" aria-label="Velocidad experimental y teórica"></canvas></figure>
-      <figure class="card chart"><figcaption>x(t): Tracker vs. modelo</figcaption><canvas id="r-cx" role="img" aria-label="Posición experimental y teórica"></canvas></figure>
-    </div>
-    <div class="table-wrap">
-      <table id="tbl"><caption class="sr">Resumen por ángulo</caption>
-        <thead><tr><th>θ</th><th>A (m/s²)</th><th>v<sub>T</sub> (m/s)</th><th>b (kg/s)</th><th>τ (ms)</th><th>R² de x(t)</th><th>RMSE v (m/s)</th><th>FPS aprox.</th></tr></thead>
-        <tbody></tbody></table>
-    </div>
-    <h3 class="mt">¿Es constante b?</h3>
-    <div class="grid two">
-      <figure class="card chart"><figcaption>b según el ángulo</figcaption><canvas id="c-b" role="img" aria-label="Barras de b por ángulo"></canvas></figure>
-      <article class="card" id="b-text"></article>
-    </div>
+<!-- ============ RESULTADOS ============ -->
+<section class="scene results-scene" id="resultados" data-scene>
+  <div class="sim-head">
+    <p class="chapter">05 / RESULTADOS</p>
+    <h2>Datos <em>vs.</em><br>modelo.</h2>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Ángulo">
+    <button role="tab" class="tab" data-a="31" aria-selected="false">31°</button>
+    <button role="tab" class="tab" data-a="45" aria-selected="true">45°</button>
+    <button role="tab" class="tab" data-a="60" aria-selected="false">60°</button>
+  </div>
+  <div class="grid two">
+    <figure class="card chart"><figcaption>v(t): Tracker vs. modelo</figcaption><canvas id="r-cv" role="img" aria-label="Velocidad experimental y teórica"></canvas></figure>
+    <figure class="card chart"><figcaption>x(t): Tracker vs. modelo</figcaption><canvas id="r-cx" role="img" aria-label="Posición experimental y teórica"></canvas></figure>
+  </div>
+  <div class="bignums">
+    <div><small>v<sub>T</sub> en <span class="cur-a">45</span>°</small><b id="bn-vt">—</b><span class="unit">m/s</span></div>
+    <div><small>b en <span class="cur-a">45</span>°</small><b id="bn-b">—</b><span class="unit">kg/s</span></div>
+    <div><small>τ en <span class="cur-a">45</span>°</small><b id="bn-tau">—</b><span class="unit">ms</span></div>
+  </div>
+  <div class="table-wrap">
+    <table id="tbl"><caption class="sr">Resumen por ángulo</caption>
+      <thead><tr><th>θ</th><th>A (m/s²)</th><th>v<sub>T</sub> (m/s)</th><th>b (kg/s)</th><th>τ (ms)</th><th>R² x(t)</th><th>RMSE v</th><th>FPS</th></tr></thead>
+      <tbody></tbody></table>
+  </div>
+  <h3 class="mt big-h">¿Es constante <em>b</em>?</h3>
+  <div class="grid two">
+    <figure class="card chart"><figcaption>b según el ángulo (con incertidumbre)</figcaption><canvas id="c-b" role="img" aria-label="Barras de b por ángulo"></canvas></figure>
+    <article class="card" id="b-text"></article>
   </div>
 </section>
 
-<section class="section" id="revision">
-  <div class="container">
-    <h2>5 · Revisión de cálculos y datos</h2>
-    <p class="muted">Lo que revisamos y lo que conviene aclarar antes de exponer.</p>
-    <div class="grid">
-      <article class="card ok"><span class="badge ok">Correcto</span><h3>μk y A</h3><p>μk = tan 21° = 0.3839. Con ese valor, los CSV usan A = g(sinθ − μk cosθ) = 1.82, 4.27 y 6.61 m/s² para 31°, 45° y 60°. Coinciden con nuestro cálculo.</p></article>
-      <article class="card ok"><span class="badge ok">Corregido</span><h3>v<sub>T</sub> desde x(t)</h3><p>La velocidad de Tracker es muy ruidosa. Ahora v<sub>T</sub> sale de la pendiente de x(t) para t ≥ 0.5 s (régimen estacionario) y τ = v<sub>T</sub>/A. Script en <code>analysis/fit.py</code>.</p></article>
-      <article class="card ok"><span class="badge ok">Corregido</span><h3>Incertidumbres</h3><p>Cada v<sub>T</sub> y b lleva su ±: error del ajuste, sensibilidad a la ventana de tiempo (0.3–1.0 s) y θc = 21° ± 1° (supuesto nuestro; hay que medirlo).</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>b: tendencia, no prueba</h3><p>b = 0.0237 ± 0.0022, 0.0289 ± 0.0013 y 0.0342 ± 0.0043 kg/s. Entre 31° y 60° hay 2.2 σ (p ≈ 0.04 con χ²). Hacen falta más corridas por ángulo.</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>FPS en 31° y 45°</h3><p>El paso de tiempo es ≈ 0.034 s (≈ 29.4 fps). El enunciado pide mínimo 60 fps. Solo el video de 60° cumple (≈ 0.017 s). Con τ ≈ 60–85 ms, el transitorio apenas tiene 2–5 puntos.</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>v(0) ≠ 0 en Tracker</h3><p>La velocidad experimental inicial es 0.18, 0.18 y 0.42 m/s, no 0. Es un efecto de la derivada numérica de Tracker, no física. Se omite en el RMSE de v.</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>60°: el modelo sobreestima</h3><p>La v experimental sube a ≈ 0.9 m/s al inicio y luego baja a ≈ 0.3 m/s; el modelo se queda en 0.41. El ajuste de x(t) es el peor (R² ≈ 0.60) y su incertidumbre en v<sub>T</sub> es la mayor: el modelo lineal no describe bien esa corrida.</p></article>
-    </div>
+<!-- ============ REVISION ============ -->
+<section class="scene dark-scene" id="revision" data-scene>
+  <p class="chapter">06 / REVISIÓN HONESTA</p>
+  <h2>Lo que <em>sí</em> y lo que<br><em>aún no</em> sabemos.</h2>
+  <div class="rev-grid">
+    <article class="rev ok"><span class="tag">CORREGIDO</span><h3>v<sub>T</sub> desde x(t)</h3><p>La velocidad de Tracker es muy ruidosa. v<sub>T</sub> sale de la pendiente de x(t) para t ≥ 0.5 s. Script en <code>analysis/fit.py</code>.</p></article>
+    <article class="rev ok"><span class="tag">CORREGIDO</span><h3>Incertidumbres</h3><p>Ajuste, ventana de tiempo (0.3–1.0 s) y θc = 21° ± 1° (supuesto: hay que medirlo).</p></article>
+    <article class="rev warn"><span class="tag">ATENCIÓN</span><h3>b: tendencia, no prueba</h3><p>0.0237 ± 0.0022, 0.0289 ± 0.0013 y 0.0342 ± 0.0043 kg/s. Entre 31° y 60° hay 2.2 σ (p ≈ 0.04).</p></article>
+    <article class="rev warn"><span class="tag">ATENCIÓN</span><h3>FPS en 31° y 45°</h3><p>≈ 29 fps, y el enunciado pide ≥ 60. Con τ ≈ 60–85 ms, el transitorio casi no se resuelve.</p></article>
+    <article class="rev warn"><span class="tag">ATENCIÓN</span><h3>v(0) ≠ 0 y t = 0</h3><p>Tracker da v(0) = 0.18–0.42 m/s por la derivada numérica. Además los datos van algo adelantados al modelo: puede ser el instante t = 0.</p></article>
+    <article class="rev warn"><span class="tag">ATENCIÓN</span><h3>60°: el modelo falla más</h3><p>La velocidad medida sube a ≈ 0.9 m/s y luego baja a ≈ 0.3 m/s. R² de x(t) ≈ 0.60 y la mayor incertidumbre.</p></article>
   </div>
 </section>
 
-<section class="section alt" id="equipo">
-  <div class="container">
-    <h2>6 · Equipo y guion (máx. 15 min)</h2>
-    <p class="muted">Propuesta de reparto. Todos deben aparecer en cámara y dominar todo el tema: la nota del grupo es la del que menos domine.</p>
-    <div class="grid team">
-      <article class="card person"><div class="avatar" aria-hidden="true">C</div><h3>Camila</h3><p class="muted">Intro, montaje y cálculo de μk</p><span class="badge">≈ 3 min</span></article>
-      <article class="card person"><div class="avatar" aria-hidden="true">M</div><h3>Miguel</h3><p class="muted">EDO y solución por Lagrange</p><span class="badge">≈ 4 min</span></article>
-      <article class="card person"><div class="avatar" aria-hidden="true">V</div><h3>Villeda</h3><p class="muted">Tracker, resultados y análisis de b</p><span class="badge">≈ 5 min</span></article>
-    </div>
-    <ol class="timeline">
-      <li><b>0:00 – 3:00</b> Idea física, montaje, θc = 21° y μk. <em>Mostrar clip del experimento.</em></li>
-      <li><b>3:00 – 7:00</b> Planteamiento y solución paso a paso. <em>Sección Modelo + transitorio y estacionario.</em></li>
-      <li><b>7:00 – 12:00</b> Tracker, gráficas de los 3 ángulos, b y velocidad terminal. <em>Simulador y Resultados.</em></li>
-      <li><b>12:00 – 14:00</b> Discusión: b no constante, limitaciones, conclusión. <em>Todos.</em></li>
-    </ol>
-    <h3 class="mt">Conclusiones</h3>
-    <ul class="concl">
-      <li>El modelo lineal reproduce la forma: subida rápida y meseta con τ ≈ 60–85 ms.</li>
-      <li>La velocidad terminal crece con el ángulo (≈ 0.154, 0.295, 0.387 m/s) como predice <span class="m">v_T=A/k</span>.</li>
-      <li>b tiende a crecer con el ángulo (0.024 → 0.034 kg/s, ≈ 2 σ): no podemos asegurar que sea constante. Un término cuadrático en v es una hipótesis, no una conclusión.</li>
-      <li>Limitaciones: 29 fps en dos videos, ruido de Tracker y un solo μk.</li>
-    </ul>
-    <p class="muted">Datos: <a href="csv/31_limpio.csv">31°</a> · <a href="csv/45_limpio.csv">45°</a> · <a href="csv/60_limpio.csv">60°</a> (CSV de Tracker).</p>
+<!-- ============ EQUIPO ============ -->
+<section class="scene team-scene" id="equipo" data-scene>
+  <p class="chapter">07 / EQUIPO</p>
+  <h2>Tres personas,<br><em>14 minutos.</em></h2>
+  <p class="lead">Todos aparecemos en cámara y todos dominamos todo el tema.</p>
+  <div class="team">
+    <article class="person tilt"><div class="avatar">C</div><h3>Camila</h3><p>Idea física, montaje y cálculo de μk.</p><span class="time">≈ 3 min</span></article>
+    <article class="person tilt"><div class="avatar">M</div><h3>Miguel</h3><p>La EDO y la solución por Lagrange.</p><span class="time">≈ 4 min</span></article>
+    <article class="person tilt"><div class="avatar">V</div><h3>Villeda</h3><p>Tracker, resultados y análisis de b.</p><span class="time">≈ 5 min</span></article>
   </div>
+  <ol class="timeline">
+    <li><b>0:00</b>Idea, montaje y θc → <a href="#idea">ir</a></li>
+    <li><b>3:00</b>EDO y Lagrange → <a href="#modelo">ir</a></li>
+    <li><b>7:00</b>Datos, simulador y b → <a href="#resultados">ir</a></li>
+    <li><b>12:00</b>Revisión y conclusiones → <a href="#revision">ir</a></li>
+  </ol>
+  <h3 class="mt big-h">Preguntas que nos <em>pueden hacer</em></h3>
+  <div class="qa">
+    <details><summary>¿Por qué μk = tan θc?</summary><p>A velocidad constante la fuerza neta es cero: mg sinθc = μk mg cosθc. De ahí tan θc = μk.</p></details>
+    <details><summary>¿Qué es el estado transitorio y el estacionario?</summary><p>El transitorio es la solución homogénea v<sub>h</sub> = −v<sub>T</sub>e<sup>−t/τ</sup>, que se apaga. El estacionario es la solución particular v<sub>p</sub> = v<sub>T</sub>, la velocidad terminal.</p></details>
+    <details><summary>¿Cómo obtuvieron b?</summary><p>De v<sub>T</sub> = mA/b, con v<sub>T</sub> medida en la pendiente de x(t) y A = g(sinθ − μk cosθ).</p></details>
+    <details><summary>¿Por qué b cambia con el ángulo?</summary><p>Con nuestros datos es solo una tendencia (≈ 2 σ). Una hipótesis es un freno con término cuadrático en v; haría falta repetir corridas para probarlo.</p></details>
+    <details><summary>¿Qué limita la exactitud?</summary><p>29 fps en dos videos, una sola corrida por ángulo, θc medido una vez y el ruido de Tracker.</p></details>
+    <details><summary>¿Por qué se frena el imán?</summary><p>Su movimiento induce corrientes de Foucault en el aluminio; esas corrientes generan un campo que se opone al movimiento (ley de Lenz).</p></details>
+  </div>
+  <p class="muted foot-links">Datos: <a href="csv/31_limpio.csv">31°</a> · <a href="csv/45_limpio.csv">45°</a> · <a href="csv/60_limpio.csv">60°</a> · <a href="analysis/fit.py">fit.py</a></p>
+</section>
+
+<section class="scene closing-scene" id="cierre" data-scene>
+  <div class="closing-orbit"></div>
+  <p class="chapter">GRACIAS</p>
+  <h2>Comprender<br>lo <em>invisible.</em></h2>
+  <p class="lead">Camila · Miguel · Villeda</p>
+  <span class="closing-mark">EDO · FISICC · INTERCICLO 2026</span>
 </section>
 </main>
-<footer class="footer"><div class="container">Proyecto EDO · FISICC · Camila, Miguel y Villeda · Interciclo Noviembre 2026</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="data.js"></script>
 <script src="results.js"></script>
 <script src="app.js"></script>
+<script src="story.js"></script>
 <script type="module" src="scene.js"></script>
 </body>
 </html>

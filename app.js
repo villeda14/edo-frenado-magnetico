@@ -14,13 +14,7 @@ function renderMath(){
   $$('.m').forEach(el=>{try{katex.render(el.textContent,el,{throwOnError:false});el.classList.remove('m');}catch(e){}});
 }
 if(window.katex) renderMath(); else addEventListener('load',renderMath);
-const mb=$('.menu-btn'), links=$('#links');
-mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');mb.setAttribute('aria-expanded',false);}});
-$$('.section .card, .section .acc, .timeline').forEach(el=>el.classList.add('reveal'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
-$$('.reveal').forEach(el=>io.observe(el));
-$('#mu-val').textContent='μk = '+fmt(MU,3);
+const muChip=$('#mu-chip');if(muChip)muChip.textContent='μk = '+fmt(MU,3);
 
 /* ---------- modelo ---------- */
 function model(m,b,A){const k=b/m,vT=A/k;return{k,vT,tau:1/k,v:t=>vT*(1-Math.exp(-k*t)),x:t=>vT*t-vT/k*(1-Math.exp(-k*t))};}
@@ -43,7 +37,7 @@ function plot(cv,o){
   for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys){c.beginPath();c.moveTo(pad.l,Y(y));c.lineTo(W-pad.r,Y(y));c.stroke();c.fillText(+y.toFixed(4),pad.l-8,Y(y));}
   c.textAlign='center';c.textBaseline='top';
   for(let x=0;x<=xmax+1e-9;x+=xs){c.beginPath();c.moveTo(X(x),pad.t);c.lineTo(X(x),pad.t+ih);c.stroke();c.fillText(+x.toFixed(3),X(x),pad.t+ih+6);}
-  c.fillText('t (s)',pad.l+iw/2,H-16);
+  c.fillText(o.xlabel||'t (s)',pad.l+iw/2,H-16);
   c.save();c.translate(12,pad.t+ih/2);c.rotate(-Math.PI/2);c.fillText(o.ylabel,0,-2);c.restore();
   c.save();c.beginPath();c.rect(pad.l,pad.t,iw,ih);c.clip();
   o.series.forEach(s=>{
@@ -63,13 +57,13 @@ function plot(cv,o){
     const mv=e=>{const r=cv.getBoundingClientRect();const px=(e.clientX-r.left);const o=cv._o,gm=cv._geo;
       const t=Math.max(0,Math.min(gm.xmax,(px-gm.pad.l)/gm.iw*gm.xmax));
       plot(cv,o);const c=cv.getContext('2d');const x=gm.X(t);
-      c.strokeStyle='#ffffff55';c.beginPath();c.moveTo(x,gm.pad.t);c.lineTo(x,gm.pad.t+gm.ih);c.stroke();
+      c.strokeStyle='rgba(23,23,23,.35)';c.beginPath();c.moveTo(x,gm.pad.t);c.lineTo(x,gm.pad.t+gm.ih);c.stroke();
       const ms=o.series.filter(s=>!s.pts&&s.label);
       const txt=['t = '+t.toFixed(3)+' s'].concat(ms.map(s=>{let i=0;while(i<s.xs.length-1&&s.xs[i+1]<t)i++;return s.label+': '+s.ys[i].toFixed(4);}));
       c.font='12px Inter, system-ui, sans-serif';const w=Math.max(...txt.map(s=>c.measureText(s).width))+16,h=txt.length*16+10;
       const bx=Math.min(x+10,cv.clientWidth-w-4),by=gm.pad.t+30;
-      c.fillStyle='rgba(11,14,19,.9)';c.strokeStyle='#262e3b';c.beginPath();c.roundRect(bx,by,w,h,6);c.fill();c.stroke();
-      c.fillStyle='#eef0f3';c.textAlign='left';c.textBaseline='top';txt.forEach((s,i)=>c.fillText(s,bx+8,by+7+i*16));};
+      c.fillStyle='rgba(23,23,23,.92)';c.strokeStyle='#171717';c.beginPath();c.roundRect(bx,by,w,h,6);c.fill();c.stroke();
+      c.fillStyle='#F4F2ED';c.textAlign='left';c.textBaseline='top';txt.forEach((s,i)=>c.fillText(s,bx+8,by+7+i*16));};
     cv.addEventListener('pointermove',mv);cv.addEventListener('pointerleave',()=>plot(cv,cv._o));
   }
 }
@@ -94,8 +88,8 @@ function sim(){
   const tmax=D?D.t_s[D.t_s.length-1]:Math.max(1.2,8*md.tau);
   const ts=lin(0,tmax,240);
   const sv=[{xs:ts,ys:ts.map(md.v),color:'--c1',label:'v(t) modelo',w:2.5}];
-  if(el.parts.checked){sv.push({xs:ts,ys:ts.map(()=>md.vT),color:'--c3',label:'v_p (estacionario)',dash:[6,5]});
-    sv.push({xs:ts,ys:ts.map(t=>-md.vT*Math.exp(-md.k*t)),color:'--c4',label:'v_h (transitorio)',dash:[2,4]});}
+  if(el.parts.checked){sv.push({xs:ts,ys:ts.map(()=>md.vT),color:'--c3',label:'vₚ (estacionario)',dash:[6,5]});
+    sv.push({xs:ts,ys:ts.map(t=>-md.vT*Math.exp(-md.k*t)),color:'--c4',label:'vₕ (transitorio)',dash:[2,4]});}
   const sx=[{xs:ts,ys:ts.map(md.x),color:'--c1',label:'x(t) modelo',w:2.5}];
   let vmax=md.vT*1.15,xm=md.x(tmax)*1.1;
   if(D){sv.unshift({pts:1,xs:D.t_s,ys:D.v_exp_ms,color:'--c2',label:'Tracker'});sx.unshift({pts:1,xs:D.t_s,ys:D.x_exp_m,color:'--c2',label:'Tracker'});
@@ -121,16 +115,18 @@ const ST={31:stats(31),45:stats(45),60:stats(60)};
 $('#tbl tbody').innerHTML=[31,45,60].map(a=>{const s=ST[a];return `<tr><td>${a}°</td><td>${fmt(s.A,2)}</td><td>${fmt(s.md.vT,3)} ± ${fmt(s.uv,3)}</td><td>${fmt(s.b,4)} ± ${fmt(s.ub,4)}</td><td>${fmt(s.md.tau*1000,0)}</td><td>${fmt(s.r2,3)}</td><td>${fmt(s.rmse,3)}</td><td>${fmt(s.fps,0)}</td></tr>`;}).join('');
 let cur=45;
 function results(){
-  const s=ST[cur],D=DATA[cur],ts=lin(0,D.t_s[D.t_s.length-1],240);
+  const s=ST[cur];document.querySelectorAll('.cur-a').forEach(e=>e.textContent=cur);
+  $('#bn-vt').textContent=fmt(s.md.vT,3);$('#bn-b').textContent=fmt(s.b,4);$('#bn-tau').textContent=fmt(s.md.tau*1000,0);
+  const D=DATA[cur],ts=lin(0,D.t_s[D.t_s.length-1],240);
   plot($('#r-cv'),{xmax:ts[ts.length-1],ymax:Math.max(...D.v_exp_ms,s.md.vT)*1.08,ylabel:'v (m/s)',series:[
     {pts:1,xs:D.t_s,ys:D.v_exp_ms,color:'--c2',label:'Tracker'},
     {xs:ts,ys:ts.map(s.md.v),color:'--c1',label:'modelo',w:2.5},
-    {xs:ts,ys:ts.map(()=>s.md.vT),color:'--c3',label:'v_T',dash:[6,5]}]});
+    {xs:ts,ys:ts.map(()=>s.md.vT),color:'--c3',label:'vT',dash:[6,5]}]});
   plot($('#r-cx'),{xmax:ts[ts.length-1],ymax:Math.max(...D.x_exp_m)*1.08,ylabel:'x (m)',series:[
     {pts:1,xs:D.t_s,ys:D.x_exp_m,color:'--c2',label:'Tracker'},
     {xs:ts,ys:ts.map(s.md.x),color:'--c1',label:'modelo',w:2.5}]});
 }
-$$('.tab').forEach(t=>t.addEventListener('click',()=>{cur=+t.dataset.a;$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));results();}));
+$$('#resultados .tab').forEach(t=>t.addEventListener('click',()=>{cur=+t.dataset.a;$$('#resultados .tab').forEach(x=>x.setAttribute('aria-selected',x===t));results();}));
 
 /* ---------- b vs ángulo ---------- */
 function barB(){
@@ -157,5 +153,5 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(all,120);})
 const io2=new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){all();o.disconnect();}},{rootMargin:'400px'});
 io2.observe($('#simulador'));
 $$('[data-preset="45"]')[0].click();
-window.EDO={accel,MU,VT,bFor,model,M0};
+window.EDO={accel,MU,VT,bFor,model,M0,plot,lin};
 })();
