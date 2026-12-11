@@ -1,4 +1,5 @@
 // FOUCAULT — interacción y narrativa visual (adaptado al proyecto EDO)
+import { initField, initInduccion, initForces, initCompare } from "./scenes.js";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const R = window.RESULTS, D = window.DATA;
@@ -7,6 +8,7 @@ const accel = (deg, mu = MU) => { const t = deg * Math.PI / 180; return g * (Mat
 const model = (m, b, A) => { const k = b / m, vT = A / k; return { k, vT, tau: 1 / k, v: t => vT * (1 - Math.exp(-k * t)), x: t => vT * t - vT / k * (1 - Math.exp(-k * t)) }; };
 const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const fmt = (x, d = 3) => Number(x).toFixed(d);
+window.EDO = { R, D, model, accel, M0, MU, lin };
 
 /* ---------- navegación lateral y entradas ---------- */
 const navLinks = $$(".nav-link"), sections = $$("main .scene");
@@ -28,10 +30,8 @@ math(); addEventListener("load", math);
 $("#mu-chip").textContent = "μk = " + fmt(MU, 3);
 
 /* ---------- pasos de la EDO ---------- */
-$$("[data-step]").forEach(b => b.addEventListener("click", () => {
-  $$("[data-step]").forEach(x => x.classList.toggle("on", x === b));
-  $$(".step-pane").forEach((p, i) => p.classList.toggle("on", i === +b.dataset.step));
-}));
+function setStep(i) { $$("[data-step]").forEach(x => x.classList.toggle("on", +x.dataset.step === i)); $$(".step-pane").forEach((p, k) => p.classList.toggle("on", k === i)); }
+$$("[data-step]").forEach(b => b.addEventListener("click", () => setStep(+b.dataset.step)));
 
 /* ---------- gráfica interactiva (SVG) ---------- */
 const XC = { a: 45, v: "v", b: null, parts: false };
@@ -88,6 +88,18 @@ $$("[data-xv]").forEach(btn => btn.addEventListener("click", () => { XC.v = btn.
 $("#xc-b").addEventListener("input", e => { XC.b = +e.target.value; drawChart(false); });
 $("#xc-reset").addEventListener("click", () => { XC.b = null; drawChart(); });
 $("#xc-parts").addEventListener("change", e => { XC.parts = e.target.checked; drawChart(false); });
+function setChart(a, v, o = {}) {
+  XC.a = a; XC.v = v; XC.b = null; XC.parts = !!o.parts; $("#xc-parts").checked = XC.parts;
+  $$("[data-xa]").forEach(x => x.classList.toggle("on", +x.dataset.xa === a)); $$("[data-xv]").forEach(x => x.classList.toggle("on", x.dataset.xv === v));
+  drawChart(); if (o.sweep) sweepB();
+}
+let sweepId = 0;
+function sweepB() { // mueve b solo para que se vea cómo cambia el ajuste
+  const id = ++sweepId, b0 = R[XC.a].b, T0 = performance.now(); let last = 0;
+  (function f(now) { if (id !== sweepId) return; const p = (now - T0) / 6000; if (p >= 1) { XC.b = null; drawChart(false); return; }
+    if (now - last > 60) { last = now; XC.b = b0 * (1 + .6 * Math.sin(p * Math.PI * 2)); drawChart(false); } requestAnimationFrame(f); })(T0);
+}
+$$("[data-xa],[data-xv],#xc-b,#xc-reset,#xc-parts").forEach(e => e.addEventListener("pointerdown", () => sweepId++));
 let drawn = false;
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { drawChart(); drawn = true; o.disconnect(); } }, { threshold: .2 }).observe($("#experimento"));
 drawChart(false);
@@ -112,60 +124,76 @@ function drawBars() {
   $("#b-note").innerHTML = `Si b fuera constante, las tres barras coincidirían dentro de su barra de error. Entre 31° y 60° la diferencia es de <b>${fmt(z, 1)} σ</b> y χ² = ${fmt(R.summary.chi2, 1)} con 2 grados de libertad (p ≈ 0.04): hay una <b>tendencia</b>, pero con una sola corrida por ángulo no es concluyente.`;
 }
 drawBars();
+function setHL(i) { $$("#res-cards .application-card").forEach((c, k) => c.classList.toggle("hl", k === i)); }
 
-/* ---------- 3D: imán bajando por el plano (Three.js) ---------- */
-async function initThree() {
-  const stage = $("#three-stage"); if (!stage) return;
-  try {
-    const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, stage.clientWidth / stage.clientHeight, .1, 100);
-    camera.position.set(1.9, 1.2, 5.0); camera.lookAt(0, -.1, 0);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8)); renderer.setSize(stage.clientWidth, stage.clientHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace; stage.appendChild(renderer.domElement);
-    scene.add(new THREE.AmbientLight(0xffffff, 2.2));
-    const key = new THREE.DirectionalLight(0xffd4ad, 3.2); key.position.set(3, 5, 4); scene.add(key);
-    const rim = new THREE.PointLight(0xf36f0b, 35, 16); rim.position.set(-3, 1, -2); scene.add(rim);
-    const world = new THREE.Group(); scene.add(world);
-    const L = 3.6, ramp = new THREE.Group(); world.add(ramp);
-    const metal = new THREE.MeshStandardMaterial({ color: 0xb7b4ae, metalness: .92, roughness: .24 });
-    const copper = new THREE.MeshStandardMaterial({ color: 0xf36f0b, metalness: .8, roughness: .2, emissive: 0x3a1200 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x393633, metalness: .8, roughness: .3 });
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(L, .09, 1.05), metal); rail.position.y = -.045; ramp.add(rail);
-    [.5, -.5].forEach(z => { const e = new THREE.Mesh(new THREE.BoxGeometry(L, .014, .05), copper); e.position.set(0, .006, z); ramp.add(e); });
-    for (let i = 0; i <= 4; i++) { const t = new THREE.Mesh(new THREE.BoxGeometry(.018, .006, 1), new THREE.MeshBasicMaterial({ color: i % 4 ? 0x6f6a63 : 0xf36f0b })); t.position.set(-L / 2 + .2 + i * (L - .4) / 4, .005, 0); ramp.add(t); }
-    const magnet = new THREE.Group(); ramp.add(magnet);
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .22, 64), dark); magnet.add(body);
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.172, .172, .04, 64), copper); cap.position.y = .11; magnet.add(cap);
-    const rings = [[.3, .015, -.25], [.38, .01, .35]].map(([r, t, tilt]) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, t, 16, 100), copper); m.rotation.x = Math.PI / 2 + tilt; m.position.y = .03; magnet.add(m); return m; });
-    const eddies = [0, 1, 2].map(i => { const e = new THREE.Mesh(new THREE.TorusGeometry(.28 + i * .2, .012, 8, 80), new THREE.MeshBasicMaterial({ color: 0xf36f0b, transparent: true, opacity: .5 })); e.rotation.x = Math.PI / 2; e.position.y = .012; ramp.add(e); return e; });
-    const st = { a: 45, t: 0, hold: 0 }; let md, tEnd;
-    const setA = a => { st.a = a; const th = a * Math.PI / 180; ramp.rotation.z = -th; ramp.position.set(-.1, (L / 2) * Math.sin(th) - 1.1, 0);
-      md = model(M0, R[a].b, accel(a)); let lo = 0, hi = 20; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; md.x(mid) < 1 ? lo = mid : hi = mid; } tEnd = hi; st.t = 0; st.hold = 0; };
-    setA(45);
-    $$("[data-a3]").forEach(b => b.addEventListener("click", () => { $$("[data-a3]").forEach(x => x.classList.toggle("on", x === b)); setA(+b.dataset.a3); }));
-    let dragging = false, lx = 0, ly = 0, rotY = -.35, rotX = 0;
-    const cv = renderer.domElement; cv.style.touchAction = "pan-y";
-    cv.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener("pointerup", () => dragging = false);
-    cv.addEventListener("pointermove", e => { if (!dragging) return; rotY += (e.clientX - lx) * .008; rotX = Math.max(-.5, Math.min(.5, rotX + (e.clientY - ly) * .004)); lx = e.clientX; ly = e.clientY; });
-    const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); };
-    new ResizeObserver(resize).observe(stage);
-    let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
-    const clock = new THREE.Clock(), hT = $("#h-t"), hV = $("#h-v"), hX = $("#h-x");
-    function frame() {
-      requestAnimationFrame(frame); const dt = Math.min(clock.getDelta(), .05), T = clock.elapsedTime; if (!vis) return;
-      if (!reduceMotion) { if (st.hold > 0) { st.hold -= dt; if (st.hold <= 0) st.t = 0; } else { st.t += dt * .7; if (st.t >= tEnd) { st.t = tEnd; st.hold = 1.2; } } } else st.t = tEnd * .6;
-      const t = st.t, x = md.x(t), v = md.v(t), f = v / md.vT;
-      magnet.position.set(-L / 2 + .2 + Math.min(x, 1) * (L - .4), .12, 0);
-      rings.forEach((r, i) => r.rotation.z += dt * (1.5 + f * 9) * (i ? -1 : 1)); copper.emissiveIntensity = .2 + f * 1.1;
-      eddies.forEach((e, i) => { e.position.x = magnet.position.x - i * .12 * f; const s = 1 + (.1 + f * .5) * Math.sin(T * 6 - i * 1.2) * .2 + i * .08 * f; e.scale.set(s, s, s); e.material.opacity = (.6 - i * .16) * (.25 + .75 * f); });
-      world.rotation.y += (rotY - world.rotation.y) * .1; world.rotation.x += (rotX - world.rotation.x) * .1;
-      hT.textContent = t.toFixed(2) + " s"; hV.textContent = v.toFixed(3) + " m/s"; hX.textContent = Math.min(x, 1).toFixed(3) + " m";
-      renderer.render(scene, camera);
-    }
-    frame();
-  } catch (err) { stage.innerHTML = '<div style="color:#f4f2ed;padding:2rem;font:12px monospace">La simulación 3D requiere WebGL y conexión para cargar Three.js.</div>'; }
+
+
+/* ---------- escenas 3D ---------- */
+const run = (name, fn) => fn().catch(e => { console.warn("3D", name, e); });
+let EDO3D = {}, FORCES = {};
+const byId = id => document.getElementById(id);
+function build3d() {
+  run("campo", async () => { await initField(byId("field3d")); });
+  run("induccion", async () => { EDO3D = await initInduccion(byId("three-stage"), { t: byId("h-t"), v: byId("h-v"), x: byId("h-x") }); $$("[data-a3]").forEach(b => b.addEventListener("click", () => EDO3D.setAngle(+b.dataset.a3))); });
+  run("fuerzas", async () => {
+    const f = n => byId("fl-" + n), mN = x => (x * 1000).toFixed(2) + " mN";
+    FORCES = await initForces(byId("forces3d"), { angle: byId("fl-angle"), set: d => { f("peso").textContent = mN(d.peso); f("par").textContent = mN(d.par); f("nor").textContent = mN(d.nor); f("fr").textContent = mN(d.fr); f("br").textContent = mN(d.br); f("net").textContent = mN(d.net); byId("fl-v").textContent = d.v.toFixed(3); } });
+  });
+  run("comparar", async () => { await initCompare(byId("cmp3d")); });
 }
-initThree();
+build3d();
+
+/* ---------- director: ciclos automáticos y modo presentación ---------- */
+const idle = { t: 0 };
+["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("#pres")) idle.t = Date.now(); }, { passive: true }));
+const ANG = [31, 45, 60];
+const CYC = {
+  induccion: { n: 3, ms: 9000, fn: i => EDO3D.setAngle?.(ANG[i]) },
+  fuerzas: { n: 3, ms: 10000, fn: i => FORCES.setAngle?.(ANG[i]) },
+  modelo: { n: 5, ms: 8000, fn: setStep },
+  experimento: { n: 6, ms: 8000, fn: i => [() => setChart(31, "v"), () => setChart(45, "v", { parts: true }), () => setChart(45, "v", { sweep: true }), () => setChart(45, "x"), () => setChart(60, "v"), () => setChart(60, "x")][i]() },
+  resultados: { n: 3, ms: 4500, fn: setHL }
+};
+// Plan de la presentación (segundos por escena y quién habla). Editable.
+const PLAN = [
+  { id: "inicio", dur: 20, who: "Camila" }, { id: "magnetismo", dur: 45, who: "Camila" }, { id: "induccion", dur: 75, who: "Camila" },
+  { id: "fuerzas", dur: 60, who: "Miguel" }, { id: "modelo", dur: 125, who: "Miguel" }, { id: "experimento", dur: 120, who: "Villeda" },
+  { id: "comparar", dur: 50, who: "Villeda" }, { id: "resultados", dur: 75, who: "Villeda" }, { id: "cierre", dur: 40, who: "Todos" }
+];
+let curId = "inicio";
+sections.forEach(sec => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) curId = e.target.id; }), { threshold: .5 }).observe(sec));
+const free = {};
+const PR = { on: false, paused: false, i: 0, start: 0, pausedAt: 0, last: -1 };
+const ui = { box: byId("pres"), toggle: byId("pr-toggle"), info: byId("pr-info"), who: byId("pr-who"), step: byId("pr-step"), bar: byId("pr-bar"), prev: byId("pr-prev"), next: byId("pr-next"), stop: byId("pr-stop") };
+const showUi = on => { [ui.info, ui.prev, ui.next, ui.stop].forEach(e => e.hidden = !on); ui.box.classList.toggle("on", on); ui.toggle.textContent = on ? (PR.paused ? "▶ Seguir" : "⏸ Pausar") : "▶ Presentar"; ui.toggle.setAttribute("aria-label", on ? (PR.paused ? "Reanudar" : "Pausar") : "Iniciar presentación automática"); if (!on) ui.bar.style.width = "0"; };
+function goto(i) {
+  if (i < 0) i = 0;
+  if (i >= PLAN.length) { stopPres(); return; }
+  PR.i = i; PR.start = Date.now(); PR.last = -1; PR.paused = false; showUi(true);
+  const p = PLAN[i]; ui.who.textContent = "Habla: " + p.who; ui.step.textContent = `${i + 1} / ${PLAN.length} · ${p.id}`;
+  byId(p.id).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}
+function startPres() { PR.on = true; goto(0); }
+function stopPres() { PR.on = false; PR.paused = false; showUi(false); }
+ui.toggle.addEventListener("click", () => { if (!PR.on) return startPres(); PR.paused = !PR.paused; if (PR.paused) PR.pausedAt = Date.now(); else PR.start += Date.now() - PR.pausedAt; showUi(true); });
+ui.next.addEventListener("click", () => goto(PR.i + 1)); ui.prev.addEventListener("click", () => goto(PR.i - 1)); ui.stop.addEventListener("click", stopPres);
+addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea,select")) return;
+  if (e.key === "p" || e.key === "P") { PR.on ? stopPres() : startPres(); }
+  else if (PR.on && e.key === " ") { e.preventDefault(); ui.toggle.click(); }
+  else if (PR.on && e.key === "ArrowRight") goto(PR.i + 1); else if (PR.on && e.key === "ArrowLeft") goto(PR.i - 1);
+  else if (PR.on && e.key === "Escape") stopPres();
+});
+setInterval(() => {
+  const now = Date.now();
+  if (PR.on) {
+    if (PR.paused) return;
+    const p = PLAN[PR.i], el = (now - PR.start) / 1000; ui.bar.style.width = Math.min(100, el / p.dur * 100) + "%";
+    const c = CYC[p.id]; if (c && el > 1.2) { const k = Math.min(c.n - 1, Math.floor((el - 1.2) / ((p.dur - 1.2) / c.n))); if (k !== PR.last) { PR.last = k; c.fn(k); } }
+    if (el >= p.dur) goto(PR.i + 1);
+    return;
+  }
+  const c = CYC[curId]; if (!c || now - idle.t < 12000) return;
+  const s = free[curId] || (free[curId] = { i: -1, next: 0 });
+  if (now >= s.next) { s.i = (s.i + 1) % c.n; c.fn(s.i); s.next = now + c.ms; }
+}, 250);

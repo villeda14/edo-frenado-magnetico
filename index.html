@@ -24,8 +24,10 @@
       <a class="nav-link active" href="#inicio"><i></i>Inicio</a>
       <a class="nav-link" href="#magnetismo"><i></i>Experimento</a>
       <a class="nav-link" href="#induccion"><i></i>Inducción</a>
+      <a class="nav-link" href="#fuerzas"><i></i>Fuerzas</a>
       <a class="nav-link" href="#modelo"><i></i>Modelo</a>
       <a class="nav-link" href="#experimento"><i></i>Gráficas</a>
+      <a class="nav-link" href="#comparar"><i></i>Comparación</a>
       <a class="nav-link" href="#resultados"><i></i>Resultados</a>
       <a class="nav-link" href="#cierre"><i></i>Conclusiones</a>
     </nav>
@@ -67,18 +69,9 @@
         <div class="annotation"><span class="annotation-dot"></span><span>DATOS DEL MONTAJE</span></div>
       </div>
       <div class="visual-panel magnetic-panel">
-        <div class="magnetic-photo" role="img" aria-label="Representación abstracta de un imán y limaduras de hierro"></div>
-        <div class="magnet-shape"><span></span><span></span></div>
-        <svg class="field-svg" viewBox="0 0 600 500" aria-hidden="true">
-          <g fill="none" stroke="#F36F0B" stroke-width="1.4" opacity=".75">
-            <path d="M90 250 C90 25 510 25 510 250 C510 475 90 475 90 250Z"/>
-            <path d="M140 250 C140 80 460 80 460 250 C460 420 140 420 140 250Z"/>
-            <path d="M190 250 C190 130 410 130 410 250 C410 370 190 370 190 250Z"/>
-            <path d="M230 250 C230 175 370 175 370 250 C370 325 230 325 230 250Z"/>
-          </g>
-        </svg>
+        <div class="stage-fill" id="field3d" role="img" aria-label="Campo magnético 3D de un imán con partículas siguiendo las líneas de campo. Arrastra para rotar."></div>
         <div class="vp-chips"><span>θc = 21°</span><span id="mu-chip">μk = 0.384</span><span>m = 2 g</span><span>31° · 45° · 60°</span></div>
-        <div class="visual-caption">CAMPO MAGNÉTICO <span>FIG. 01</span></div>
+        <div class="visual-caption">CAMPO MAGNÉTICO 3D <span>ARRASTRA PARA ROTAR</span></div>
       </div>
     </section>
 
@@ -91,7 +84,7 @@
         <span class="dark-note">SIMULACIÓN 3D · DATOS REALES DE b</span>
       </div>
       <div class="three-wrap">
-        <div id="three-stage" aria-label="Simulación 3D del imán bajando por el plano. Arrastra para rotar."></div>
+        <div id="three-stage" aria-label="Simulación 3D inmersiva del imán bajando por el plano. Arrastra para rotar."></div>
         <div class="three-hint">ARRASTRA PARA ROTAR <span>↗</span></div>
         <div class="hud3d" aria-live="off"><div><small>t</small><b id="h-t">0.00 s</b></div><div><small>v</small><b id="h-v">0.000 m/s</b></div><div><small>x</small><b id="h-x">0.000 m</b></div></div>
       </div>
@@ -103,9 +96,27 @@
       </div>
     </section>
 
+    <section class="scene split-scene forces-scene" id="fuerzas">
+      <div class="section-copy">
+        <p class="chapter">03 / LAS FUERZAS</p>
+        <h2>El freno<br><em>que crece.</em></h2>
+        <p class="lead">Al principio manda el peso. A medida que el imán acelera, el freno magnético crece hasta igualarlo.</p>
+        <ul class="force-legend" id="force-legend">
+          <li><i style="background:#171717"></i><span>Peso mg</span><b id="fl-peso">—</b></li>
+          <li><i style="background:#F36F0B"></i><span>Componente mg·sinθ</span><b id="fl-par">—</b></li>
+          <li><i style="background:#B86A3C"></i><span>Normal N</span><b id="fl-nor">—</b></li>
+          <li><i style="background:#8a847b"></i><span>Fricción μk·N</span><b id="fl-fr">—</b></li>
+          <li><i style="background:#D95B08"></i><span>Freno b·v</span><b id="fl-br">—</b></li>
+          <li class="net"><i style="background:#4ade80"></i><span>Fuerza neta</span><b id="fl-net">—</b></li>
+        </ul>
+        <p class="body-copy">Plano a <b id="fl-angle">45°</b> · v = <b id="fl-v">0.000</b> m/s. Cuando la fuerza neta llega a cero, la velocidad es la terminal.</p>
+      </div>
+      <div class="visual-panel stage-panel"><div class="stage-fill" id="forces3d" role="img" aria-label="Vectores de fuerza en 3D sobre el imán en el plano inclinado"></div><div class="visual-caption">VECTORES DE FUERZA <span>mN</span></div></div>
+    </section>
+
     <section class="scene split-scene model-scene" id="modelo">
       <div class="section-copy">
-        <p class="chapter">03 / EL MODELO</p>
+        <p class="chapter">04 / EL MODELO</p>
         <h2>La EDO<br><em>paso a paso.</em></h2>
         <p class="lead">Una ecuación lineal de primer orden, resuelta con variación de parámetros de Lagrange.</p>
         <p class="body-copy">Toca cada paso. La solución tiene dos partes: una que se apaga (transitorio) y una constante (estacionario).</p>
@@ -124,7 +135,7 @@
 
     <section class="scene chart-scene" id="experimento">
       <div class="chart-intro">
-        <p class="chapter">04 / DATOS Y MODELO</p>
+        <p class="chapter">05 / DATOS Y MODELO</p>
         <h2>De la teoría<br><em>a la práctica.</em></h2>
         <p>Los puntos son lo que midió Tracker. La línea naranja es la solución de la EDO. Cambia el ángulo, la variable o mueve b para ver cuánto se ajusta.</p>
         <div class="readouts">
@@ -152,9 +163,19 @@
       </div>
     </section>
 
+    <section class="scene chart-scene compare-scene" id="comparar">
+      <div class="chart-intro">
+        <p class="chapter">06 / COMPARACIÓN 3D</p>
+        <h2>Tres ángulos,<br><em>un mismo patrón.</em></h2>
+        <p>Cada cinta es una prueba: la altura es la velocidad y la profundidad es el ángulo. La línea es el modelo y los puntos son lo que midió Tracker. A mayor ángulo, mayor velocidad terminal.</p>
+        <div class="vp-chips legend3d"><span style="background:#B86A3C">31°</span><span style="background:#F36F0B">45°</span><span style="background:#171717">60°</span></div>
+      </div>
+      <div class="visual-panel stage-panel big"><div class="stage-fill" id="cmp3d" role="img" aria-label="Gráfica 3D que compara velocidad y tiempo para los tres ángulos"></div><div class="visual-caption">v(t) · 3 ÁNGULOS <span>ARRASTRA PARA ROTAR</span></div></div>
+    </section>
+
     <section class="scene applications-scene" id="resultados">
       <div class="applications-heading">
-        <p class="chapter">05 / RESULTADOS</p>
+        <p class="chapter">07 / RESULTADOS</p>
         <h2>Lo que<br><em>medimos.</em></h2>
       </div>
       <div class="application-grid" id="res-cards"></div>
@@ -172,7 +193,7 @@
     </section>
 
     <section class="scene closing-scene" id="cierre">
-      <p class="chapter">06 / CONCLUSIONES</p>
+      <p class="chapter">08 / CONCLUSIONES</p>
       <div class="closing-orbit"></div>
       <h2>Comprender lo<br><em>invisible.</em></h2>
       <ul class="concl">
@@ -184,6 +205,16 @@
       <span class="closing-mark">FOUCAULT / PROYECTO EDO · NOVIEMBRE 2026</span>
     </section>
   </main>
+  <div class="pres" id="pres" role="region" aria-label="Modo presentación">
+    <div class="pres-bar" aria-hidden="true"><i id="pr-bar"></i></div>
+    <div class="pres-row">
+      <button class="pr-main" id="pr-toggle" aria-label="Iniciar presentación automática">▶ Presentar</button>
+      <span class="pr-info" id="pr-info" hidden><b id="pr-who">Camila</b><small id="pr-step">1 / 9</small></span>
+      <button class="pr-ic" id="pr-prev" aria-label="Escena anterior" hidden>⏮</button>
+      <button class="pr-ic" id="pr-next" aria-label="Escena siguiente" hidden>⏭</button>
+      <button class="pr-ic" id="pr-stop" aria-label="Salir del modo presentación" hidden>✕</button>
+    </div>
+  </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
