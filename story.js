@@ -35,7 +35,7 @@ if(window.gsap&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
   gsap.from('h1 .line',{yPercent:110,duration:1,stagger:.12,ease:'power4.out',delay:.1});
   gsap.from(['.eyebrow','.hero-sub','.hero-desc','.button','.hero-keys'],{y:26,opacity:0,duration:.9,stagger:.1,delay:.5,ease:'power3.out'});
-  gsap.from('.hero-art img',{scale:.88,opacity:0,duration:1.4,ease:'power3.out',delay:.2});
+  gsap.from('.hero-object',{scale:.85,opacity:0,duration:1.4,ease:'power3.out',delay:.2});
   gsap.from('.hero-bottom>div',{y:30,opacity:0,stagger:.1,delay:.9,duration:.8});
   gsap.from('.sticker',{scale:0,rotate:-90,delay:1.3,duration:.8,ease:'back.out(2)'});
   $$('[data-count]').forEach(el=>{const o={v:0},n=+el.dataset.count,suf=el.dataset.suffix||'';gsap.to(o,{v:n,duration:1.6,delay:.9,ease:'power2.out',onUpdate(){el.textContent=Math.round(o.v)+suf;}});});
@@ -81,8 +81,8 @@ function field(tm){requestAnimationFrame(field);if(!fvis)return;
     fx.beginPath();fx.moveTo(x-Math.cos(ang[k])*len/2,y-Math.sin(ang[k])*len/2);fx.lineTo(x+Math.cos(ang[k])*len/2,y+Math.sin(ang[k])*len/2);fx.stroke();}
 }
 if(!reduce)requestAnimationFrame(field);
-const art=$('.hero-art img');
-function heroParallax(){if(reduce||!art)return;const y=scrollY;if(y<innerHeight*1.2)art.style.transform=`translateY(${y*.12}px) rotate(${y*.01}deg)`;}
+const art=$('.hero-object');
+function heroParallax(){if(reduce||!art)return;const y=scrollY;if(y<innerHeight*1.2)art.style.transform=`translateY(${y*.12}px)`;}
 $('#inicio').addEventListener('pointermove',e=>{if(reduce)return;const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*10;art.style.translate=`${x}px ${y}px`;});
 
 /* ---------- diagrama de fuerzas ---------- */

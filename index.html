@@ -47,9 +47,10 @@
     <p class="hero-desc">Soltamos un imán de neodimio por un plano de aluminio y lo vimos frenarse solo. Aquí está la ecuación que lo explica.</p>
     <a class="button" href="#idea"><span class="button-icon">↘</span> Empezar</a>
   </div>
-  <figure class="hero-art" aria-label="Disco metálico con anillos de cobre y líneas de campo">
-    <img src="assets/hero-disc.webp" alt="" width="900" height="760" fetchpriority="high">
-  </figure>
+  <div class="hero-object" aria-label="Disco metálico con órbitas de cobre y líneas de campo (ilustración)">
+    <div class="field-rings"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="metal-disc"><div class="disc-highlight"></div></div><div class="base-ring"></div><div class="axis"></div>
+  </div>
   <div class="hero-bottom">
     <div><b data-count="21" data-suffix="°">21°</b><small>ángulo crítico θc</small></div>
     <div><b data-count="2" data-suffix=" g">2 g</b><small>masa del imán</small></div>
@@ -67,7 +68,9 @@
     <div class="htrack">
       <article class="hpanel">
         <div class="hcopy"><h2>Un imán<br>que cae <em>lento.</em></h2><p class="lead">Un imán que se mueve cerca de un metal no magnético cambia el flujo en el metal.</p></div>
-        <div class="himg"><img src="assets/rings.webp" alt="Anillos de cobre girando alrededor de un disco metálico" loading="lazy"></div>
+        <div class="himg magvis" role="img" aria-label="Líneas de campo magnético alrededor de un imán"><div class="magnetic-photo"></div><div class="magnet-shape"><span></span><span></span></div>
+          <svg class="field-svg" viewBox="0 0 600 500" aria-hidden="true"><g fill="none" stroke="#F36F0B" stroke-width="1.6" opacity=".8"><path d="M90 250 C90 25 510 25 510 250 C510 475 90 475 90 250Z"/><path d="M140 250 C140 80 460 80 460 250 C460 420 140 420 140 250Z"/><path d="M190 250 C190 130 410 130 410 250 C410 370 190 370 190 250Z"/><path d="M230 250 C230 175 370 175 370 250 C370 325 230 325 230 250Z"/></g></svg>
+          <div class="visual-caption">CAMPO MAGNÉTICO <span>FIG. 01</span></div></div>
       </article>
       <article class="hpanel dark">
         <div class="hcopy"><h2>Nacen <em>corrientes</em><br>de Foucault.</h2><p class="lead">Son remolinos de corriente dentro del aluminio. Crean un campo que se opone al movimiento.</p><p class="body-copy">Mueve el mouse sobre la animación: el remolino sigue al imán.</p></div>
@@ -129,6 +132,13 @@
       <div class="three-hint">ARRASTRA PARA ROTAR ↗</div>
     </div>
   </div>
+</section>
+
+<section class="scene punch" id="clave" data-scene>
+  <p class="chapter">LA CLAVE</p>
+  <h2>Más rápido,<br><span class="outline">más freno.</span></h2>
+  <p class="lead">El freno F = −b·v crece con la velocidad hasta igualar a la fuerza que empuja. Ahí v deja de crecer: <b>v<sub>T</sub> = A / k</b>.</p>
+  <div class="punch-nums"><div><b>0.15</b><small>m/s a 31°</small></div><div><b>0.30</b><small>m/s a 45°</small></div><div><b>0.39</b><small>m/s a 60°</small></div></div>
 </section>
 
 <!-- ============ EDO (pin + pasos) ============ -->

@@ -20,11 +20,13 @@ cv.style.touchAction='pan-y';
 const sun=new THREE.DirectionalLight(0xfff1e0,2.4);sun.position.set(3,6,4);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
 scene.add(new THREE.AmbientLight(0xffffff,.5));
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.ShadowMaterial({opacity:.22}));
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.ShadowMaterial({opacity:.5}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-1.2;floor.receiveShadow=true;scene.add(floor);
 
+const grid=new THREE.GridHelper(16,32,0xF36F0B,0x3a3a3a);grid.position.y=-1.19;grid.material.transparent=true;grid.material.opacity=.45;scene.add(grid);
+const rim=new THREE.PointLight(0xF36F0B,40,14);rim.position.set(-3,1,-2);scene.add(rim);
 const L=3.6,ramp=new THREE.Group();scene.add(ramp);
-const rail=new THREE.Mesh(new THREE.BoxGeometry(L,.09,1.05),new THREE.MeshStandardMaterial({color:0x2b2b2b,metalness:.85,roughness:.3}));
+const rail=new THREE.Mesh(new THREE.BoxGeometry(L,.09,1.05),new THREE.MeshStandardMaterial({color:0x9a9791,metalness:.9,roughness:.32}));
 rail.position.y=-.045;rail.castShadow=rail.receiveShadow=true;ramp.add(rail);
 const edge=new THREE.Mesh(new THREE.BoxGeometry(L,.012,.05),new THREE.MeshStandardMaterial({color:0xF36F0B,emissive:0x5a2000}));edge.position.set(0,.004,.5);ramp.add(edge);
 const edge2=edge.clone();edge2.position.z=-.5;ramp.add(edge2);
