@@ -2,9 +2,9 @@
 'use strict';
 const g=9.81, TH_C=21, MU=Math.tan(TH_C*Math.PI/180), M0=0.002;
 // Velocidades terminales usadas en las curvas teóricas de los CSV
-const VT={31:0.155039,45:0.299252,60:0.408295};
+const R=window.RESULTS, VT={31:R[31].vT,45:R[45].vT,60:R[60].vT};
 const accel=(deg,mu)=>{const t=deg*Math.PI/180;return g*(Math.sin(t)-mu*Math.cos(t));};
-const bFor=a=>M0*accel(a,MU)/VT[a];
+const bFor=a=>R[a].b;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=(x,d=3)=>Number(x).toFixed(d);
 
@@ -114,16 +114,11 @@ $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
 
 /* ---------- resultados ---------- */
 function stats(a){
-  const D=DATA[a],A=accel(a,MU),md=model(M0,bFor(a),A),t=D.t_s;
-  const xm=t.map(md.x),vm=t.map(md.v);
-  const mean=D.x_exp_m.reduce((s,v)=>s+v)/t.length;
-  const ssr=D.x_exp_m.reduce((s,v,i)=>s+(v-xm[i])**2,0),sst=D.x_exp_m.reduce((s,v)=>s+(v-mean)**2,0);
-  const rm=D.v_exp_ms.reduce((s,v,i)=>s+(v-vm[i])**2,0)/t.length;
-  const dts=t.slice(1).map((v,i)=>v-t[i]).sort((p,q)=>p-q),dt=dts[dts.length>>1];
-  return{a,A,md,b:bFor(a),r2:1-ssr/sst,rmse:Math.sqrt(rm),fps:1/dt};
+  const r=R[a],A=r.A,md=model(M0,r.b,A);
+  return{a,A,md,b:r.b,ub:r.ub,uv:r.u_vT,r2:r.r2,rmse:r.rmse_v,fps:r.fps};
 }
 const ST={31:stats(31),45:stats(45),60:stats(60)};
-$('#tbl tbody').innerHTML=[31,45,60].map(a=>{const s=ST[a];return `<tr><td>${a}°</td><td>${fmt(s.A,2)}</td><td>${fmt(s.md.vT,3)}</td><td>${fmt(s.b,4)}</td><td>${fmt(s.md.tau*1000,0)}</td><td>${fmt(s.r2,3)}</td><td>${fmt(s.rmse,3)}</td><td>${fmt(s.fps,0)}</td></tr>`;}).join('');
+$('#tbl tbody').innerHTML=[31,45,60].map(a=>{const s=ST[a];return `<tr><td>${a}°</td><td>${fmt(s.A,2)}</td><td>${fmt(s.md.vT,3)} ± ${fmt(s.uv,3)}</td><td>${fmt(s.b,4)} ± ${fmt(s.ub,4)}</td><td>${fmt(s.md.tau*1000,0)}</td><td>${fmt(s.r2,3)}</td><td>${fmt(s.rmse,3)}</td><td>${fmt(s.fps,0)}</td></tr>`;}).join('');
 let cur=45;
 function results(){
   const s=ST[cur],D=DATA[cur],ts=lin(0,D.t_s[D.t_s.length-1],240);
@@ -142,21 +137,20 @@ function barB(){
   const cv=$('#c-b');const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
   const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim();
-  const bs=[31,45,60].map(a=>ST[a].b),mean=bs.reduce((p,q)=>p+q)/3,top=Math.max(...bs)*1.25;
+  const bs=[31,45,60].map(a=>ST[a].b),ubs=[31,45,60].map(a=>ST[a].ub),mean=R.summary.b_mean,top=Math.max(...bs.map((b,i)=>b+ubs[i]))*1.3;
   const l=52,bt=H-36,ht=bt-24,bw=Math.min(70,(W-l-20)/5);
   c.font='12px Inter, system-ui, sans-serif';c.fillStyle=col('--muted');c.textAlign='right';c.textBaseline='middle';c.strokeStyle=col('--border');
   for(let i=0;i<=4;i++){const v=top*i/4,y=bt-ht*i/4;c.beginPath();c.moveTo(l,y);c.lineTo(W-8,y);c.stroke();c.fillText(v.toFixed(3),l-8,y);}
   bs.forEach((b,i)=>{const x=l+20+(i+.5)*(W-l-40)/3-bw/2,h=b/top*ht;c.fillStyle=col('--c1');c.beginPath();c.roundRect(x,bt-h,bw,h,6);c.fill();
-    c.fillStyle=col('--text');c.textAlign='center';c.textBaseline='bottom';c.fillText(b.toFixed(4),x+bw/2,bt-h-4);c.fillStyle=col('--muted');c.textBaseline='top';c.fillText([31,45,60][i]+'°',x+bw/2,bt+8);});
+    const hu=ubs[i]/top*ht,cx=x+bw/2;c.strokeStyle=col('--text');c.lineWidth=2;c.setLineDash([]);c.beginPath();c.moveTo(cx,bt-h-hu);c.lineTo(cx,bt-h+hu);c.moveTo(cx-6,bt-h-hu);c.lineTo(cx+6,bt-h-hu);c.moveTo(cx-6,bt-h+hu);c.lineTo(cx+6,bt-h+hu);c.stroke();c.fillStyle=col('--text');c.textAlign='center';c.textBaseline='bottom';c.fillText(b.toFixed(4),cx,bt-h-hu-4);c.fillStyle=col('--muted');c.textBaseline='top';c.fillText([31,45,60][i]+'°',x+bw/2,bt+8);});
   c.setLineDash([6,5]);c.strokeStyle=col('--c4');c.lineWidth=2;const ym=bt-mean/top*ht;c.beginPath();c.moveTo(l,ym);c.lineTo(W-8,ym);c.stroke();c.setLineDash([]);
-  c.fillStyle=col('--c4');c.textAlign='left';c.textBaseline='bottom';c.fillText('promedio '+mean.toFixed(4),l+6,ym-4);
-  const sd=Math.sqrt(bs.reduce((s,b)=>s+(b-mean)**2,0)/2);
-  // b(v)=b0 + c v  a partir de los puntos extremos
-  const v1=ST[31].md.vT,v3=ST[60].md.vT,cq=(bs[2]-bs[0])/(v3-v1),b0=bs[0]-cq*v1,chk=b0+cq*ST[45].md.vT;
-  $('#b-text').innerHTML=`<h3>No, b no es constante</h3>
-  <p>Con v<sub>T</sub> de cada ángulo salen b = ${bs.map(b=>b.toFixed(4)).join(', ')} kg/s. Promedio ${mean.toFixed(4)}, desviación ${sd.toFixed(4)} (${(100*sd/mean).toFixed(0)} %). De 31° a 60° sube ${(100*(bs[2]/bs[0]-1)).toFixed(0)} %.</p>
-  <p>Una posible explicación: la fuerza de frenado no es solo lineal en v. Si F = b₀v + c v², con b efectivo b₀ + c·v<sub>T</sub>, los puntos extremos dan b₀ ≈ ${b0.toFixed(4)} y c ≈ ${cq.toFixed(4)}. Esa recta predice b(45°) = ${chk.toFixed(4)} y medimos ${bs[1].toFixed(4)}.</p>
-  <p class="muted">Ojo: son 3 puntos y 2 parámetros, así que es una pista y no una prueba. Además el error de v<sub>T</sub> por el ruido de Tracker también mueve b.</p>`;
+  c.fillStyle=col('--c4');c.textAlign='left';c.textBaseline='bottom';c.textBaseline='top';c.fillText('- - promedio ponderado '+mean.toFixed(4),l+6,4);
+  const chi=R.summary.chi2,z=(bs[2]-bs[0])/Math.hypot(ubs[0],ubs[2]);
+  const v1=ST[31].md.vT,v3=ST[60].md.vT,cq=(bs[2]-bs[0])/(v3-v1),b0=bs[0]-cq*v1;
+  $('#b-text').innerHTML=`<h3>¿Constante? Tiende a crecer, sin ser concluyente</h3>
+  <p>b = ${bs.map((b,i)=>b.toFixed(4)+' ± '+ubs[i].toFixed(4)).join(' · ')} kg/s. Las incertidumbres combinan el ajuste de x(t), cuánto cambia la pendiente según la ventana temporal y θc = 21° ± 1°.</p>
+  <p>Entre 31° y 60° la diferencia es ${z.toFixed(1)} σ y χ² = ${chi.toFixed(1)} con 2 grados de libertad (p ≈ 0.04). Es una tendencia al borde de lo significativo: con una sola corrida por ángulo no podemos afirmar más.</p>
+  <p class="muted">Posible causa física: un frenado con término cuadrático, F = b₀v + c v², daría b efectivo = b₀ + c·v<sub>T</sub> (b₀ ≈ ${b0.toFixed(4)}, c ≈ ${cq.toFixed(4)}). Son 3 puntos para 2 parámetros, así que es solo una hipótesis a probar con más corridas.</p>`;
 }
 function all(){sim();results();barB();}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(all,120);});

@@ -172,11 +172,12 @@
     <p class="muted">Lo que revisamos y lo que conviene aclarar antes de exponer.</p>
     <div class="grid">
       <article class="card ok"><span class="badge ok">Correcto</span><h3>μk y A</h3><p>μk = tan 21° = 0.3839. Con ese valor, los CSV usan A = g(sinθ − μk cosθ) = 1.82, 4.27 y 6.61 m/s² para 31°, 45° y 60°. Coinciden con nuestro cálculo.</p></article>
-      <article class="card ok"><span class="badge ok">Correcto</span><h3>Solución analítica</h3><p>Las curvas teóricas de los CSV siguen v = v<sub>T</sub>(1 − e<sup>−kt</sup>) y la x(t) integrada, con v<sub>T</sub> tomada de la velocidad experimental estable.</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>b no es constante</h3><p>b = 0.0235, 0.0286 y 0.0324 kg/s: crece ≈ 38 % de 31° a 60°. El modelo lineal asume b fijo, así que hay que explicarlo (ver sección 4).</p></article>
+      <article class="card ok"><span class="badge ok">Corregido</span><h3>v<sub>T</sub> desde x(t)</h3><p>La velocidad de Tracker es muy ruidosa. Ahora v<sub>T</sub> sale de la pendiente de x(t) para t ≥ 0.5 s (régimen estacionario) y τ = v<sub>T</sub>/A. Script en <code>analysis/fit.py</code>.</p></article>
+      <article class="card ok"><span class="badge ok">Corregido</span><h3>Incertidumbres</h3><p>Cada v<sub>T</sub> y b lleva su ±: error del ajuste, sensibilidad a la ventana de tiempo (0.3–1.0 s) y θc = 21° ± 1° (supuesto nuestro; hay que medirlo).</p></article>
+      <article class="card warn"><span class="badge warn">Atención</span><h3>b: tendencia, no prueba</h3><p>b = 0.0237 ± 0.0022, 0.0289 ± 0.0013 y 0.0342 ± 0.0043 kg/s. Entre 31° y 60° hay 2.2 σ (p ≈ 0.04 con χ²). Hacen falta más corridas por ángulo.</p></article>
       <article class="card warn"><span class="badge warn">Atención</span><h3>FPS en 31° y 45°</h3><p>El paso de tiempo es ≈ 0.034 s (≈ 29.4 fps). El enunciado pide mínimo 60 fps. Solo el video de 60° cumple (≈ 0.017 s). Con τ ≈ 60–85 ms, el transitorio apenas tiene 2–5 puntos.</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>v(0) ≠ 0 en Tracker</h3><p>La velocidad experimental inicial es 0.18, 0.18 y 0.42 m/s, no 0. Es un efecto de la derivada numérica de Tracker, no física. Conviene decirlo.</p></article>
-      <article class="card warn"><span class="badge warn">Atención</span><h3>60°: el modelo sobreestima</h3><p>La v experimental sube a ≈ 0.9 m/s al inicio y luego baja a ≈ 0.3 m/s; el modelo se queda en 0.41. El ajuste de x(t) es el peor (R² ≈ 0.69).</p></article>
+      <article class="card warn"><span class="badge warn">Atención</span><h3>v(0) ≠ 0 en Tracker</h3><p>La velocidad experimental inicial es 0.18, 0.18 y 0.42 m/s, no 0. Es un efecto de la derivada numérica de Tracker, no física. Se omite en el RMSE de v.</p></article>
+      <article class="card warn"><span class="badge warn">Atención</span><h3>60°: el modelo sobreestima</h3><p>La v experimental sube a ≈ 0.9 m/s al inicio y luego baja a ≈ 0.3 m/s; el modelo se queda en 0.41. El ajuste de x(t) es el peor (R² ≈ 0.60) y su incertidumbre en v<sub>T</sub> es la mayor: el modelo lineal no describe bien esa corrida.</p></article>
     </div>
   </div>
 </section>
@@ -199,8 +200,8 @@
     <h3 class="mt">Conclusiones</h3>
     <ul class="concl">
       <li>El modelo lineal reproduce la forma: subida rápida y meseta con τ ≈ 60–85 ms.</li>
-      <li>La velocidad terminal crece con el ángulo (≈ 0.15, 0.30, 0.41 m/s) como predice <span class="m">v_T=A/k</span>.</li>
-      <li>b aumenta con el ángulo: a mayor velocidad, el frenado crece más que linealmente. Un término cuadrático lo ajustaría, pero con 3 puntos solo es una pista.</li>
+      <li>La velocidad terminal crece con el ángulo (≈ 0.154, 0.295, 0.387 m/s) como predice <span class="m">v_T=A/k</span>.</li>
+      <li>b tiende a crecer con el ángulo (0.024 → 0.034 kg/s, ≈ 2 σ): no podemos asegurar que sea constante. Un término cuadrático en v es una hipótesis, no una conclusión.</li>
       <li>Limitaciones: 29 fps en dos videos, ruido de Tracker y un solo μk.</li>
     </ul>
     <p class="muted">Datos: <a href="csv/31_limpio.csv">31°</a> · <a href="csv/45_limpio.csv">45°</a> · <a href="csv/60_limpio.csv">60°</a> (CSV de Tracker).</p>
@@ -211,6 +212,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="data.js"></script>
+<script src="results.js"></script>
 <script src="app.js"></script>
 <script type="module" src="scene.js"></script>
 </body>
