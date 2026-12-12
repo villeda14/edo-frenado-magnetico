@@ -3,7 +3,7 @@ import { initField, initInduccion, initForces, initCompare } from "./scenes.js";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const R = window.RESULTS, D = window.DATA;
-const g = 9.81, MU = Math.tan(21 * Math.PI / 180), M0 = 0.002;
+const g = 9.81, MU = Math.tan(window.RESULTS.summary.thc * Math.PI / 180), M0 = 0.002;
 const accel = (deg, mu = MU) => { const t = deg * Math.PI / 180; return g * (Math.sin(t) - mu * Math.cos(t)); };
 const model = (m, b, A) => { const k = b / m, vT = A / k; return { k, vT, tau: 1 / k, v: t => vT * (1 - Math.exp(-k * t)), x: t => vT * t - vT / k * (1 - Math.exp(-k * t)) }; };
 const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
@@ -39,13 +39,13 @@ const svg = $("#xc"), NS = "http://www.w3.org/2000/svg", W = 760, H = 330, P = {
 const el = (n, at = {}, txt) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
 const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
 function rmse(a, A, b, variable) {
-  const d = D[a], md = model(M0, b, A), f = variable === "v" ? md.v : md.x, ys = variable === "v" ? d.v_exp_ms : d.x_exp_m;
-  let s = 0, n = 0; d.t_s.forEach((t, i) => { if (variable === "v" && i === 0) return; s += (ys[i] - f(t)) ** 2; n++; }); return Math.sqrt(s / n);
+  const md = model(M0, b, A), f = variable === "v" ? md.v : md.x;
+  let s = 0, n = 0; D[a].takes.forEach(d => { const ys = variable === "v" ? d.v_exp_ms : d.x_exp_m; d.t_s.forEach((t, i) => { s += (ys[i] - f(t)) ** 2; n++; }); }); return Math.sqrt(s / n);
 }
 function drawChart(animate = true) {
   const a = XC.a, d = D[a], A = accel(a), b = XC.b ?? R[a].b, md = model(M0, b, A), isV = XC.v === "v";
-  const tmax = d.t_s[d.t_s.length - 1], ys = isV ? d.v_exp_ms : d.x_exp_m, f = isV ? md.v : md.x;
-  const ymaxData = Math.max(...ys, f(tmax)) * 1.08, ymin = isV && XC.parts ? -md.vT * 1.08 : 0, ymax = ymaxData;
+  const tmax = Math.max(...d.takes.map(q => q.t_s[q.t_s.length - 1])), ys = isV ? d.v_exp_ms : d.x_exp_m, f = isV ? md.v : md.x;
+  const ymaxData = Math.max(...d.takes.flatMap(q => isV ? q.v_exp_ms : q.x_exp_m), f(tmax)) * 1.08, ymin = isV && XC.parts ? -md.vT * 1.08 : 0, ymax = ymaxData;
   const X = t => P.l + t / tmax * (W - P.l - P.r), Y = y => P.t + (H - P.t - P.b) * (1 - (y - ymin) / (ymax - ymin));
   svg.innerHTML = "";
   const grid = el("g", { class: "chart-grid" });
@@ -54,7 +54,7 @@ function drawChart(animate = true) {
   for (let t = 0; t <= tmax + 1e-9; t += xs) { grid.append(el("path", { d: `M${X(t)} ${P.t}V${H - P.b}` })); svg.append(el("text", { x: X(t), y: H - P.b + 18, "text-anchor": "middle", class: "axis-t" }, +t.toFixed(2))); }
   svg.prepend(grid);
   svg.append(el("text", { x: P.l + (W - P.l - P.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis-t" }, "t (s)"));
-  const pts = el("g"); d.t_s.forEach((t, i) => pts.append(el("circle", { cx: X(t), cy: Y(ys[i]), r: 2.6, class: "pt" }))); svg.append(pts);
+  const pts = el("g"); d.takes.forEach((q, k) => { const qy = isV ? q.v_exp_ms : q.x_exp_m; q.t_s.forEach((t, i) => pts.append(el("circle", { cx: X(t), cy: Y(qy[i]), r: 2.2, class: "pt", opacity: 1 - k * .3 }))); }); svg.append(pts);
   const T = lin(0, tmax, 200);
   if (isV && XC.parts) {
     svg.append(el("path", { d: `M${X(0)} ${Y(md.vT)}H${X(tmax)}`, class: "line-p" }));
@@ -74,7 +74,7 @@ function drawChart(animate = true) {
     const tt = d.t_s[i]; vl.setAttribute("d", `M${X(tt)} ${P.t}V${H - P.b}`); vl.setAttribute("opacity", 1);
     dot.setAttribute("cx", X(tt)); dot.setAttribute("cy", Y(f(tt))); dot.setAttribute("opacity", 1);
     dot2.setAttribute("cx", X(tt)); dot2.setAttribute("cy", Y(ys[i])); dot2.setAttribute("opacity", 1);
-    tip.textContent = `t = ${fmt(tt, 3)} s · Tracker ${fmt(ys[i], 4)} ${unit} · Modelo ${fmt(f(tt), 4)} ${unit} · diferencia ${fmt(ys[i] - f(tt), 4)}`;
+    tip.textContent = `t = ${fmt(tt, 3)} s · toma ${d.id} ${fmt(ys[i], 4)} ${unit} · Modelo ${fmt(f(tt), 4)} ${unit} · diferencia ${fmt(ys[i] - f(tt), 4)}`;
   };
   hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
   hit.addEventListener("pointerleave", () => { [vl, dot, dot2].forEach(e => e.setAttribute("opacity", 0)); tip.textContent = "Pasa el cursor sobre la gráfica"; });
@@ -105,23 +105,23 @@ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { draw
 drawChart(false);
 
 /* ---------- tarjetas de resultados + barras de b ---------- */
-$("#res-cards").innerHTML = [31, 45, 60].map((a, i) => { const r = R[a]; return `<article class="application-card" tabindex="0" data-go="${a}" role="button" aria-label="Ver la gráfica a ${a} grados"><span>0${i + 1}</span><div class="big-deg">${a}°</div><h3>v<sub>T</sub> = ${fmt(r.vT, 3)} m/s</h3><dl><dt>b</dt><dd>${fmt(r.b, 4)} ± ${fmt(r.ub, 4)} kg/s</dd><dt>τ</dt><dd>${fmt(r.tau * 1000, 0)} ms</dd><dt>R² de x(t)</dt><dd>${fmt(r.r2, 2)}</dd><dt>fps</dt><dd>≈ ${fmt(r.fps, 0)}</dd></dl><span class="card-go">Ver en la gráfica →</span></article>`; }).join("");
+$("#res-cards").innerHTML = [30, 45, 60].map((a, i) => { const r = R[a]; return `<article class="application-card" tabindex="0" data-go="${a}" role="button" aria-label="Ver la gráfica a ${a} grados"><span>0${i + 1}</span><div class="big-deg">${a}°</div><h3>v<sub>T</sub> = ${fmt(r.vT, 3)} m/s</h3><dl><dt>b</dt><dd>${fmt(r.b, 4)} ± ${fmt(r.ub, 4)} kg/s</dd><dt>τ</dt><dd>${fmt(r.tau * 1000, 0)} ms</dd><dt>R² de x(t)</dt><dd>${fmt(r.r2, 2)}</dd><dt>tomas</dt><dd>${r.n}</dd></dl><span class="card-go">Ver en la gráfica →</span></article>`; }).join("");
 $$("#res-cards [data-go]").forEach(c => { const go = () => { XC.a = +c.dataset.go; XC.b = null; $$("[data-xa]").forEach(x => x.classList.toggle("on", +x.dataset.xa === XC.a)); drawChart(); $("#experimento").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }; c.addEventListener("click", go); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
 function drawBars() {
-  const s = $("#bc"), bs = [31, 45, 60].map(a => R[a].b), us = [31, 45, 60].map(a => R[a].ub), mean = R.summary.b_mean;
+  const s = $("#bc"), bs = [30, 45, 60].map(a => R[a].b), us = [30, 45, 60].map(a => R[a].ub), mean = R.summary.b_mean;
   const top = Math.max(...bs.map((b, i) => b + us[i])) * 1.25, Hh = 300, bt = Hh - 40, ht = bt - 20, l = 70, bw = 110, gap = (760 - l - 20 - bw * 3) / 4;
   const Y = v => bt - v / top * ht; s.innerHTML = "";
   for (let i = 0; i <= 4; i++) { const v = top * i / 4; s.append(el("path", { d: `M${l} ${Y(v)}H740`, stroke: "#e9e5de" }), el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", class: "axis-t" }, fmt(v, 3))); }
   const tip = $("#chart-tooltip");
   bs.forEach((b, i) => {
     const x = l + gap + i * (bw + gap), cx = x + bw / 2;
-    const r = el("rect", { x, y: Y(b), width: bw, height: bt - Y(b), rx: 8, fill: "#F36F0B", tabindex: 0, "aria-label": `b a ${[31, 45, 60][i]} grados: ${fmt(b, 4)} más menos ${fmt(us[i], 4)}` });
+    const r = el("rect", { x, y: Y(b), width: bw, height: bt - Y(b), rx: 8, fill: "#F36F0B", tabindex: 0, "aria-label": `b a ${[30, 45, 60][i]} grados: ${fmt(b, 4)} más menos ${fmt(us[i], 4)}` });
     s.append(r, el("path", { d: `M${cx} ${Y(b + us[i])}V${Y(b - us[i])}M${cx - 8} ${Y(b + us[i])}H${cx + 8}M${cx - 8} ${Y(b - us[i])}H${cx + 8}`, stroke: "#171717", "stroke-width": 2.5, fill: "none" }),
-      el("text", { x: cx, y: Y(b + us[i]) - 8, "text-anchor": "middle", class: "axis-t", style: "font-weight:600;fill:#171717" }, fmt(b, 4)), el("text", { x: cx, y: bt + 22, "text-anchor": "middle", class: "axis-t" }, [31, 45, 60][i] + "°"));
+      el("text", { x: cx, y: Y(b + us[i]) - 8, "text-anchor": "middle", class: "axis-t", style: "font-weight:600;fill:#171717" }, fmt(b, 4)), el("text", { x: cx, y: bt + 22, "text-anchor": "middle", class: "axis-t" }, [30, 45, 60][i] + "°"));
   });
-  s.append(el("path", { d: `M${l} ${Y(mean)}H740`, stroke: "#171717", "stroke-dasharray": "6 5", "stroke-width": 2 }), el("text", { x: l + 6, y: 12, class: "axis-t" }, "- - promedio ponderado " + fmt(mean, 4)));
-  const z = (bs[2] - bs[0]) / Math.hypot(us[0], us[2]);
-  $("#b-note").innerHTML = `Si b fuera constante, las tres barras coincidirían dentro de su barra de error. Entre 31° y 60° la diferencia es de <b>${fmt(z, 1)} σ</b> y χ² = ${fmt(R.summary.chi2, 1)} con 2 grados de libertad (p ≈ 0.04): hay una <b>tendencia</b>, pero con una sola corrida por ángulo no es concluyente.`;
+  s.append(el("path", { d: `M${l} ${Y(mean)}H740`, stroke: "#171717", "stroke-dasharray": "6 5", "stroke-width": 2 }), el("text", { x: l + 6, y: 12, class: "axis-t" }, "- - promedio " + fmt(mean, 4)));
+  const dev = Math.max(...bs.map(b => Math.abs(b - mean) / mean)) * 100;
+  $("#b-note").innerHTML = `Con v<sub>T</sub> ajustada desde 0.5 s, los tres ángulos quedan a <b>${fmt(dev, 0)}%</b> o menos del promedio. Con solo los últimos 20 cm salen ${[30, 45, 60].map(a => fmt(R[a].bEnd, 3)).join(", ")} kg/s: a 45° y 60° la velocidad no se estabiliza.`;
 }
 drawBars();
 function setHL(i) { $$("#res-cards .application-card").forEach((c, k) => c.classList.toggle("hl", k === i)); }
@@ -146,12 +146,12 @@ build3d();
 /* ---------- director: ciclos automáticos y modo presentación ---------- */
 const idle = { t: 0 };
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("#pres")) idle.t = Date.now(); }, { passive: true }));
-const ANG = [31, 45, 60];
+const ANG = [30, 45, 60];
 const CYC = {
   induccion: { n: 3, ms: 9000, fn: i => EDO3D.setAngle?.(ANG[i]) },
   fuerzas: { n: 3, ms: 10000, fn: i => FORCES.setAngle?.(ANG[i]) },
   modelo: { n: 5, ms: 8000, fn: setStep },
-  experimento: { n: 6, ms: 8000, fn: i => [() => setChart(31, "v"), () => setChart(45, "v", { parts: true }), () => setChart(45, "v", { sweep: true }), () => setChart(45, "x"), () => setChart(60, "v"), () => setChart(60, "x")][i]() },
+  experimento: { n: 6, ms: 8000, fn: i => [() => setChart(30, "v"), () => setChart(45, "v", { parts: true }), () => setChart(45, "v", { sweep: true }), () => setChart(45, "x"), () => setChart(60, "v"), () => setChart(60, "x")][i]() },
   resultados: { n: 3, ms: 4500, fn: setHL }
 };
 // Plan de la presentación (segundos por escena y quién habla). Editable.

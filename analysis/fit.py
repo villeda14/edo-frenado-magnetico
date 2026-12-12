@@ -1,34 +1,38 @@
-"""Ajuste de v_T, b y tau a partir de x(t) de Tracker. Uso: python3 -I fit.py  (desde site/analysis)
-Modelo: x(t)=vT*t - vT*tau*(1-exp(-t/tau)), con tau=vT/A y A=g(sin(th)-mu*cos(th)).
-v_T se obtiene de la pendiente de x(t) para t>=T0 (regimen estacionario, sin depender de v(t) ruidoso)."""
-import csv, json, math
+"""Genera data.js y results.js a partir de las tomas de Tracker en ../tomas.
+Uso: python3 -I fit.py   (desde site/analysis)
+v_T = pendiente de x(t) para t >= 0.5 s. b = m*A/v_T. La toma 30.3 se excluye
+(exportada con dt = 0.1 s, no concuerda con las otras)."""
+import json, math
 import numpy as np
-g=9.81; M=0.002; THC=21.0; U_THC=1.0   # incertidumbre supuesta de theta_c: +-1 grado
-T0=0.5; WIN=(0.3,1.0)                  # ventana principal y rango para medir sensibilidad
-def A(th,thc): 
-    mu=math.tan(math.radians(thc)); t=math.radians(th); return g*(math.sin(t)-mu*math.cos(t))
-def slope(t,x,t0):
-    s=t>=t0; p,cov=np.polyfit(t[s],x[s],1,cov=True); return p[0],math.sqrt(cov[0,0]),int(s.sum())
-out={}
-for a in (31,45,60):
-    d=np.genfromtxt(f"../csv/{a}_limpio.csv",delimiter=",",names=True)
-    t,x,v=d['t_s'],d['x_exp_m'],d['v_exp_ms']
-    vT,se,n=slope(t,x,T0)
-    sl=[slope(t,x,w)[0] for w in np.linspace(WIN[0],WIN[1],8)]
-    spread=(max(sl)-min(sl))/2
-    u_v=math.sqrt(se**2+spread**2)
-    A0=A(a,THC); uA=(abs(A(a,THC+U_THC)-A0)+abs(A(a,THC-U_THC)-A0))/2
-    b=M*A0/vT; ub=b*math.sqrt((u_v/vT)**2+(uA/A0)**2)
-    tau=vT/A0
-    xm=vT*t-vT*tau*(1-np.exp(-t/tau)); vm=vT*(1-np.exp(-t/tau))
-    r2=1-((x-xm)**2).sum()/((x-x.mean())**2).sum()
-    rmse_x=math.sqrt(((x-xm)**2).mean()); rmse_v=math.sqrt(((v[1:]-vm[1:])**2).mean())  # se omite v(0) (artefacto de Tracker)
-    dt=float(np.median(np.diff(t)))
-    out[a]=dict(vT=vT,u_vT=u_v,se=se,spread=spread,A=A0,uA=uA,b=b,ub=ub,tau=tau,r2=r2,rmse_x=rmse_x,rmse_v=rmse_v,fps=1/dt,n=n,v0=float(v[0]))
-    print(a,{k:round(v,4) if isinstance(v,float) else v for k,v in out[a].items()})
-bs=[out[a]['b'] for a in out]; ub=[out[a]['ub'] for a in out]
-w=[1/u**2 for u in ub]; bm=sum(b*wi for b,wi in zip(bs,w))/sum(w)
-chi2=sum(((b-bm)/u)**2 for b,u in zip(bs,ub))
-print("b ponderado",bm,"chi2 (2 gl)",chi2)
-out['summary']=dict(b_mean=bm,chi2=chi2)
-open("../results.js","w").write("window.RESULTS="+json.dumps(out)+";")
+g=9.81; M=0.002; TH=[15,16,16]                     # tres mediciones de theta_c (nivel del iPhone)
+THC=float(np.mean(TH)); U=float(np.std(TH,ddof=1)); T0=0.5
+TAKES={30:['30.1','30.2'],45:['45.1','45.2','45.3'],60:['60.1','60.2','60.3']}
+def A(a,thc=THC): t=math.radians(a); return g*(math.sin(t)-math.tan(math.radians(thc))*math.cos(t))
+def load(k):
+    r=[l.split()[:3] for l in open(f'../tomas/{k}.txt').read().splitlines()[2:]]
+    d=np.array([[float(v) for v in l] for l in r if len(l)==3]); return d[:,0],d[:,1]-d[0,1]
+def vel(t,x,h=3):                                   # pendiente local de 7 puntos
+    return np.array([np.polyfit(t[max(0,i-h):i+h+1],x[max(0,i-h):i+h+1],1)[0] for i in range(len(t))])
+def rnd(a,n=5): return [round(float(v),n) for v in a]
+DATA={}; R={}
+for a,keys in TAKES.items():
+    T=[]; vts=[]; ends=[]
+    for k in keys:
+        t,x=load(k); v=vel(t,x)
+        T.append(dict(id=k,t_s=rnd(t,3),x_exp_m=rnd(x),v_exp_ms=rnd(v)))
+        s=t>=T0; vts.append(np.polyfit(t[s],x[s],1)[0])
+        e=x>=x[-1]-0.2; ends.append(np.polyfit(t[e],x[e],1)[0])
+    bs=[M*A(a)/v for v in vts]; b=float(np.mean(bs))
+    ub_t=float(np.std(bs,ddof=1)); ub_th=b*abs(A(a,THC-U)-A(a,THC+U))/2/A(a)
+    tau=M/b; vT=A(a)*tau
+    res=tot=0; fps=[]
+    for q in T:
+        t=np.array(q['t_s']); x=np.array(q['x_exp_m']); xm=vT*t-vT*tau*(1-np.exp(-t/tau))
+        res+=((x-xm)**2).sum(); tot+=((x-x.mean())**2).sum(); fps.append(1/np.median(np.diff(t)))
+    DATA[a]=dict(T[0],takes=T)
+    R[a]=dict(vT=vT,b=b,ub=math.hypot(ub_t,ub_th),tau=tau,r2=1-res/tot,n=len(keys),
+              fps=float(np.median(fps)),bEnd=float(np.mean([M*A(a)/v for v in ends])))
+R['summary']=dict(b_mean=float(np.mean([R[a]['b'] for a in TAKES])),thc=THC,uthc=U)
+open('../data.js','w').write('window.DATA='+json.dumps(DATA,separators=(',',':'))+';')
+open('../results.js','w').write('window.RESULTS='+json.dumps(R)+';')
+for k,v in R.items(): print(k,{a:round(b,4) for a,b in v.items()})

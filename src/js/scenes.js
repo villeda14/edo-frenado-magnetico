@@ -143,7 +143,7 @@ export async function initForces(el, ui) {
 /* ---------- 4. Comparación 3D de las tres curvas ---------- */
 export async function initCompare(el) {
   const S = await makeStage(el, { fov: 40, cam: [5.6, 3.4, 9.2], look: [0, 1.0, 0], sway: .5 }), { THREE } = S, { R, D, model, accel, M0 } = E();
-  const TM = 3.2, VM = .5, X = t => (t / TM - .5) * 4, Y = v => v / VM * 2.2, ZS = { 31: -1.5, 45: 0, 60: 1.5 }, COL = { 31: 0xb86a3c, 45: 0xf36f0b, 60: 0x171717 };
+  const TM = 3.2, VM = .9, X = t => (t / TM - .5) * 4, Y = v => v / VM * 2.2, ZS = { 30: -1.5, 45: 0, 60: 1.5 }, COL = { 30: 0xb86a3c, 45: 0xf36f0b, 60: 0x171717 };
   const ax = new THREE.LineBasicMaterial({ color: 0x66615b });
   const mkLine = (a, b, m = ax) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), m); S.world.add(l); };
   mkLine([-2, 0, 2.2], [2.3, 0, 2.2]); mkLine([-2, 0, 2.2], [-2, 2.4, 2.2]); mkLine([-2, 0, -2.2], [-2, 0, 2.2]); mkLine([-2, 0, -2.2], [-2, 2.4, -2.2]); mkLine([-2, 2.4, -2.2], [-2, 2.4, 2.2]);
@@ -152,7 +152,7 @@ export async function initCompare(el) {
   const lt = label("t (s)", "#66615b", 44); lt.position.set(0, -.25, 2.5); S.world.add(lt);
   const lv = label("v (m/s)", "#66615b", 44); lv.position.set(-2.1, 2.6, 2.4); S.world.add(lv);
   for (let k = 0; k <= 3; k++) { const l = label(String(k), "#66615b", 40); l.scale.set(.5, .25, 1); l.position.set(X(k), -.12, 2.45); S.world.add(l); }
-  const items = [31, 45, 60].map(a => {
+  const items = [30, 45, 60].map(a => {
     const d = D[a], b = R[a].b, md = model(M0, b, accel(a)), z = ZS[a], tmax = Math.min(TM, d.t_s[d.t_s.length - 1]), N = 90;
     const lp = [], v = [], idx = [];
     for (let i = 0; i <= N; i++) { const t = tmax * i / N, vv = md.v(t); lp.push(new THREE.Vector3(X(t), Y(vv), z)); v.push(X(t), Y(vv), z, X(t), 0, z); if (i) { const o = (i - 1) * 2; idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); } }
