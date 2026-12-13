@@ -42,8 +42,8 @@
         <p class="eyebrow reveal">PROYECTO EDO · FRENADO MAGNÉTICO <span></span></p>
         <h1 class="reveal">Frenado<br><em>magnético</em></h1>
         <p class="hero-sub reveal">plano inclinado</p>
-        <p class="hero-desc reveal">Un imán de neodimio baja por un riel de aluminio y las corrientes de Foucault lo frenan. Lo modelamos con una EDO y lo comparamos con datos reales de Tracker.</p>
-        <a class="button reveal" href="#magnetismo"><span class="button-icon">↘</span> Explorar el proyecto</a>
+        <p class="hero-desc reveal"><span class="m">m\dot v+bv=mg(\sin\theta-\mu_k\cos\theta)</span><br>Identificación experimental de <span class="m">b</span> a 30°, 45° y 60°: <span class="m">b=0.028\ \mathrm{kg/s}</span>.</p>
+        <a class="button reveal" href="#magnetismo"><span class="button-icon">↘</span> Parámetros y modelo</a>
       </div>
       <div class="hero-object" aria-label="Visualización abstracta de un disco metálico y líneas magnéticas">
         <div class="field-rings"></div>
@@ -63,14 +63,14 @@
     <section class="scene split-scene" id="magnetismo">
       <div class="section-copy">
         <p class="chapter">01 / EL EXPERIMENTO</p>
-        <h2>Un imán<br><em>que cae lento.</em></h2>
-        <p class="lead">Soltamos un imán desde el reposo por un plano de aluminio, en tres ángulos distintos.</p>
-        <p class="body-copy">Primero medimos la fricción: una pieza sin imán, de la misma masa y base, baja a velocidad constante cuando el plano llega a θc. Lo medimos tres veces con el nivel del iPhone (15°, 16° y 16°): θc = 15.7° y de ahí sale μk = tan θc.</p>
+        <h2>Montaje y<br><em>parámetros.</em></h2>
+        <p class="lead">Condición inicial <span class="m">v(0)=0,\ x(0)=0</span>; riel de 1 m; video analizado con Tracker.</p>
+        <p class="body-copy">Fricción cinética: pieza metálica sin imán, de 2 g, a velocidad constante. <span class="m">\theta_c=15^\circ,16^\circ,16^\circ</span> (nivel de iPhone).</p><table class="tech"><thead><tr><th>Parámetro</th><th>Valor</th></tr></thead><tbody><tr><td><span class="m">m</span></td><td>2 g</td></tr><tr><td><span class="m">\theta_c</span></td><td>15.7° ± 0.6°</td></tr><tr><td><span class="m">\mu_k=\tan\theta_c</span></td><td>0.280 ± 0.011</td></tr><tr><td><span class="m">\theta</span></td><td>30°, 45°, 60°</td></tr><tr><td>Muestreo</td><td>≈ 60 fps</td></tr></tbody></table>
         <div class="annotation"><span class="annotation-dot"></span><span>DATOS DEL MONTAJE</span></div>
       </div>
       <div class="visual-panel magnetic-panel">
         <div class="stage-fill" id="field3d" role="img" aria-label="Campo magnético 3D de un imán con partículas siguiendo las líneas de campo. Arrastra para rotar."></div>
-        <div class="vp-chips"><span>θc = 15.7°</span><span id="mu-chip">μk = 0.281</span><span>m = 2 g</span><span>30° · 45° · 60°</span></div>
+        <div class="vp-chips"><span>θc = 15.7°</span><span id="mu-chip">μk = 0.280</span><span>m = 2 g</span><span>30° · 45° · 60°</span></div>
         <div class="visual-caption">CAMPO MAGNÉTICO 3D <span>ARRASTRA PARA ROTAR</span></div>
       </div>
     </section>
@@ -78,10 +78,10 @@
     <section class="scene dark-scene" id="induccion">
       <div class="dark-copy">
         <p class="chapter">02 / INDUCCIÓN</p>
-        <h2>Corrientes<br><em>de Foucault.</em></h2>
-        <p>El imán en movimiento cambia el flujo magnético dentro del aluminio. Eso induce corrientes que crean un campo contrario al movimiento: una fuerza de freno proporcional a la velocidad.</p>
+        <h2>Faraday, Lenz<br><em>y Foucault.</em></h2>
+        <p><span class="m">\mathcal E=-\dfrac{d\Phi_B}{dt},\qquad \vec J=\sigma(\vec E+\vec v\times\vec B)</span><br>Las corrientes inducidas escalan con <span class="m">\sigma vB</span> y la fuerza con <span class="m">JB</span>: <span class="m">F_b\propto\sigma B^2 v</span>. Las constantes geométricas (espesor, separación, área) quedan en <span class="m">b</span>.</p>
         <p class="eq-line"><span class="m">F_b=-b\,v</span></p>
-        <span class="dark-note">SIMULACIÓN 3D · DATOS REALES DE b</span>
+        <span class="dark-note">APROXIMACIÓN DE BAJA VELOCIDAD · b MEDIDO</span>
       </div>
       <div class="three-wrap">
         <div id="three-stage" aria-label="Simulación 3D inmersiva del imán bajando por el plano. Arrastra para rotar."></div>
@@ -99,8 +99,8 @@
     <section class="scene split-scene forces-scene" id="fuerzas">
       <div class="section-copy">
         <p class="chapter">03 / LAS FUERZAS</p>
-        <h2>El freno<br><em>que crece.</em></h2>
-        <p class="lead">Al principio manda el peso. A medida que el imán acelera, el freno magnético crece hasta igualarlo.</p>
+        <h2>Balance de<br><em>fuerzas.</em></h2>
+        <p class="lead"><span class="m">\sum F_x=mg\sin\theta-\mu_k N-bv=m\dot v,\quad N=mg\cos\theta</span></p>
         <ul class="force-legend" id="force-legend">
           <li><i style="background:#171717"></i><span>Peso mg</span><b id="fl-peso">—</b></li>
           <li><i style="background:#F36F0B"></i><span>Componente mg·sinθ</span><b id="fl-par">—</b></li>
@@ -109,7 +109,7 @@
           <li><i style="background:#D95B08"></i><span>Freno b·v</span><b id="fl-br">—</b></li>
           <li class="net"><i style="background:#4ade80"></i><span>Fuerza neta</span><b id="fl-net">—</b></li>
         </ul>
-        <p class="body-copy">Plano a <b id="fl-angle">45°</b> · v = <b id="fl-v">0.000</b> m/s. Cuando la fuerza neta llega a cero, la velocidad es la terminal.</p>
+        <p class="body-copy">Plano a <b id="fl-angle">45°</b> · v = <b id="fl-v">0.000</b> m/s. Equilibrio: <span class="m">bv_T=mg(\sin\theta-\mu_k\cos\theta)</span>.</p>
       </div>
       <div class="visual-panel stage-panel"><div class="stage-fill" id="forces3d" role="img" aria-label="Vectores de fuerza en 3D sobre el imán en el plano inclinado"></div><div class="visual-caption">VECTORES DE FUERZA <span>mN</span></div></div>
     </section>
@@ -117,9 +117,9 @@
     <section class="scene split-scene model-scene" id="modelo">
       <div class="section-copy">
         <p class="chapter">04 / EL MODELO</p>
-        <h2>La EDO<br><em>paso a paso.</em></h2>
-        <p class="lead">Una ecuación lineal de primer orden, resuelta con variación de parámetros de Lagrange.</p>
-        <p class="body-copy">Toca cada paso. La solución tiene dos partes: una que se apaga (transitorio) y una constante (estacionario).</p>
+        <h2>EDO lineal<br><em>de primer orden.</em></h2>
+        
+        <p class="body-copy">Forma estándar <span class="m">v'+kv=A</span>, con <span class="m">k=b/m</span>. Solución <span class="m">v=v_h+v_p</span>; existencia y unicidad garantizadas porque <span class="m">k</span> y <span class="m">A</span> son constantes.</p><table class="tech"><thead><tr><th>θ</th><th>A (m/s²)</th><th>τ (ms)</th><th>3τ (ms)</th></tr></thead><tbody><tr><td>30°</td><td>2.52</td><td>70</td><td>211</td></tr><tr><td>45°</td><td>4.99</td><td>70</td><td>210</td></tr><tr><td>60°</td><td>7.12</td><td>72</td><td>214</td></tr></tbody></table>
       </div>
       <div class="chart-card steps-card">
         <div class="seg" role="tablist" aria-label="Pasos de la solución">
@@ -136,8 +136,8 @@
     <section class="scene chart-scene" id="experimento">
       <div class="chart-intro">
         <p class="chapter">05 / DATOS Y MODELO</p>
-        <h2>De la teoría<br><em>a la práctica.</em></h2>
-        <p>Los puntos son lo que midió Tracker. La línea naranja es la solución de la EDO. Cambia el ángulo, la variable o mueve b para ver cuánto se ajusta.</p>
+        <h2>Ajuste del<br><em>modelo.</em></h2>
+        <p><span class="m">v_T</span>: pendiente por mínimos cuadrados de <span class="m">x(t)</span> para <span class="m">t\ge 0.5\ \mathrm s</span> (<span class="m">t>7\tau</span>). Luego <span class="m">b=mA/v_T</span> y <span class="m">\tau=m/b</span>.</p>
         <div class="readouts">
           <div><small>v<sub>T</sub></small><b id="ro-vt">—</b></div>
           <div><small>τ = m/b</small><b id="ro-tau">—</b></div>
@@ -155,7 +155,7 @@
         <div class="chart-tooltip" id="chart-tooltip" aria-live="polite">Pasa el cursor sobre la gráfica</div>
         <div class="ctrl-row slider-row">
           <label for="xc-b">Coeficiente b <output id="xc-bo"></output></label>
-          <input id="xc-b" type="range" min="0.01" max="0.06" step="0.0005" value="0.0286">
+          <input id="xc-b" type="range" min="0.01" max="0.06" step="0.0005" value="0.0285">
           <button class="mini-btn" id="xc-reset">Usar b medido</button>
           <label class="chk"><input type="checkbox" id="xc-parts"> Mostrar vₚ y vₕ</label>
         </div>
@@ -166,8 +166,8 @@
     <section class="scene chart-scene compare-scene" id="comparar">
       <div class="chart-intro">
         <p class="chapter">06 / COMPARACIÓN 3D</p>
-        <h2>Tres ángulos,<br><em>un mismo patrón.</em></h2>
-        <p>Cada cinta es una prueba: la altura es la velocidad y la profundidad es el ángulo. La línea es el modelo y los puntos son lo que midió Tracker. A mayor ángulo, mayor velocidad terminal.</p>
+        <h2>Dependencia<br><em>con θ.</em></h2>
+        <p>Ejes: tiempo, velocidad y ángulo. Modelo (línea) y datos (puntos). <span class="m">v_T\propto\sin\theta-\mu_k\cos\theta</span>; a 45° y 60° los datos muestran un máximo que un sistema de primer orden no puede producir.</p>
         <div class="vp-chips legend3d"><span style="background:#B86A3C">30°</span><span style="background:#F36F0B">45°</span><span style="background:#171717">60°</span></div>
       </div>
       <div class="visual-panel stage-panel big"><div class="stage-fill" id="cmp3d" role="img" aria-label="Gráfica 3D que compara velocidad y tiempo para los tres ángulos"></div><div class="visual-caption">v(t) · 3 ÁNGULOS <span>ARRASTRA PARA ROTAR</span></div></div>
@@ -176,9 +176,10 @@
     <section class="scene applications-scene" id="resultados">
       <div class="applications-heading">
         <p class="chapter">07 / RESULTADOS</p>
-        <h2>Lo que<br><em>medimos.</em></h2>
+        <h2>Identificación<br><em>de b.</em></h2>
       </div>
       <div class="application-grid" id="res-cards"></div>
+      <div class="chart-card unc-card"><span class="micro-label">PROPAGACIÓN DE INCERTIDUMBRE</span><p><span class="m">\delta\mu_k=\sec^2\theta_c\,\delta\theta_c,\qquad \delta b_{\theta_c}=\dfrac{mg\cos\theta}{v_T}\,\delta\mu_k</span></p><p>El peso de θc disminuye al aumentar θ: 0.0010, 0.0004 y 0.0002 kg/s.</p></div>
       <div class="chart-card b-card">
         <div class="chart-head"><div><span class="micro-label">¿ES CONSTANTE b?</span><h3>Coeficiente b según el ángulo</h3></div><span class="chart-unit">kg/s</span></div>
         <svg id="bc" viewBox="0 0 760 300" role="img" aria-label="Barras de b por ángulo con incertidumbre"></svg>
@@ -195,11 +196,11 @@
     <section class="scene closing-scene" id="cierre">
       <p class="chapter">08 / CONCLUSIONES</p>
       <div class="closing-orbit"></div>
-      <h2>Comprender lo<br><em>invisible.</em></h2>
+      <h2>Validez del<br><em>modelo.</em></h2>
       <ul class="concl">
-        <li>El modelo lineal describe bien el caso de 30°, donde la velocidad se mantiene casi constante (τ ≈ 70 ms).</li>
-        <li>La velocidad ajustada crece con el ángulo: ≈ 0.18, 0.35 y 0.51 m/s.</li>
-        <li>b promedio ≈ 0.028 kg/s, con los tres ángulos a 2% o menos; a 45° y 60° es orientativo porque la velocidad baja al final.</li>
+        <li><span class="m">b=0.028\ \mathrm{kg/s}</span>, con diferencias ≤ 2 % entre ángulos usando <span class="m">v_T</span> ajustada.</li>
+        <li>30°: el modelo lineal describe los datos (<span class="m">R^2=0.99</span>).</li>
+        <li>45° y 60°: <span class="m">R^2=0.96</span> y <span class="m">0.85</span>; la desaceleración indica que <span class="m">b</span>, <span class="m">\mu_k</span> o <span class="m">\theta</span> no son constantes a lo largo del riel.</li>
       </ul>
       <p class="team-line">Camila · Miguel · Villeda</p>
       <span class="closing-mark">FOUCAULT / PROYECTO EDO · NOVIEMBRE 2026</span>

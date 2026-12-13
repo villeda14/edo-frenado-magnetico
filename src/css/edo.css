@@ -111,3 +111,13 @@ output{color:var(--color-orange-deep);font-weight:600}
 
 /* los controles ocultos del modo presentación no deben mostrarse */
 .pres [hidden]{display:none!important}
+
+/* tablas técnicas */
+.tech{border-collapse:collapse;width:100%;max-width:440px;margin:14px 0;font:12px var(--font-mono)}
+.tech th,.tech td{padding:6px 10px;border-bottom:1px solid #8884;text-align:right}
+.tech th:first-child,.tech td:first-child{text-align:left}
+.tech-note{font:11px var(--font-mono);opacity:.7}
+.unc-card{margin-top:18px}
+#magnetismo h2,#induccion h2,#fuerzas h2,#modelo h2{font-size:clamp(30px,3.4vw,50px);line-height:1.05}
+#magnetismo .tech{margin:8px 0;line-height:1.2}
+#magnetismo .tech td,#magnetismo .tech th{padding:4px 10px}

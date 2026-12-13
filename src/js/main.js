@@ -156,7 +156,7 @@ const CYC = {
 };
 // Plan de la presentación (segundos por escena y quién habla). Editable.
 const PLAN = [
-  { id: "inicio", dur: 20, who: "Camila" }, { id: "magnetismo", dur: 45, who: "Camila" }, { id: "induccion", dur: 75, who: "Camila" },
+  { id: "inicio", dur: 10, who: "Camila" }, { id: "magnetismo", dur: 45, who: "Camila" }, { id: "induccion", dur: 75, who: "Camila" },
   { id: "fuerzas", dur: 60, who: "Miguel" }, { id: "modelo", dur: 125, who: "Miguel" }, { id: "experimento", dur: 120, who: "Villeda" },
   { id: "comparar", dur: 50, who: "Villeda" }, { id: "resultados", dur: 75, who: "Villeda" }, { id: "cierre", dur: 40, who: "Todos" }
 ];
