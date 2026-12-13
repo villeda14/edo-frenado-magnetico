@@ -155,11 +155,11 @@
         <div class="chart-tooltip" id="chart-tooltip" aria-live="polite">Pasa el cursor sobre la gráfica</div>
         <div class="ctrl-row slider-row">
           <label for="xc-b">Coeficiente b <output id="xc-bo"></output></label>
-          <input id="xc-b" type="range" min="0.01" max="0.06" step="0.0005" value="0.0255">
+          <input id="xc-b" type="range" min="0.01" max="0.06" step="0.0005" value="0.0286">
           <button class="mini-btn" id="xc-reset">Usar b medido</button>
           <label class="chk"><input type="checkbox" id="xc-parts"> Mostrar vₚ y vₕ</label>
         </div>
-        <p class="disclaimer">Modelo con μk = tan 15.7° y m = 2 g. Puntos: todas las tomas de Tracker del ángulo; v(t) es la pendiente local de 7 puntos.</p>
+        <p class="disclaimer">Modelo con μk = tan 15.7° y m = 2 g. Puntos: las tomas de Tracker usadas en cada ángulo; v(t) es la pendiente local de 7 puntos.</p>
       </div>
     </section>
 
@@ -185,10 +185,10 @@
         <div class="b-note" id="b-note"></div>
       </div>
       <div class="notes">
-        <article><span class="tag warn">LÍMITE</span><h3>Tomas</h3><p>Usamos 8 tomas: 2 a 30° y 3 a 45° y 60°. Excluimos la toma 30.3 porque su escala de tiempo no concuerda. La toma 60.1 va a ≈ 30 fps; el resto a ≈ 60.</p></article>
-        <article><span class="tag warn">LÍMITE</span><h3>Ventana de ajuste</h3><p>v<sub>T</sub> se ajusta con x(t) desde t = 0.5 s. Con solo los últimos 20 cm, b sale 0.029, 0.029 y 0.034 kg/s.</p></article>
-        <article><span class="tag warn">LÍMITE</span><h3>45° y 60°</h3><p>La velocidad sube y luego baja (≈ 0.5 → 0.33 m/s a 45° y ≈ 0.8 → 0.4 m/s a 60°). El modelo con b constante no explica esa caída.</p></article>
-        <article><span class="tag">MÉTODO</span><h3>Incertidumbres</h3><p>Incluyen la diferencia entre tomas y θc = 15.7° ± 0.6° (tres mediciones).</p></article>
+        <article><span class="tag warn">LÍMITE</span><h3>Tomas</h3><p>Usamos 4 tomas a ≈ 60 fps: dos a 30° y, a 45° y 60°, una grabada con trípode. Las tomas anteriores sin trípode daban b = 0.026 a 45° y 0.028 a 60°. Excluimos la 30.3 por su escala de tiempo.</p></article>
+        <article><span class="tag warn">LÍMITE</span><h3>Ventana de ajuste</h3><p>v<sub>T</sub> se ajusta con x(t) desde t = 0.5 s. Con solo los últimos 20 cm, b sale 0.029, 0.031 y 0.033 kg/s.</p></article>
+        <article><span class="tag warn">LÍMITE</span><h3>45° y 60°</h3><p>Con trípode la velocidad todavía baja (≈ 0.40 → 0.31 m/s a 45° y ≈ 0.73 → 0.41 m/s a 60°). El modelo con b constante no explica esa caída.</p></article>
+        <article><span class="tag">MÉTODO</span><h3>Incertidumbres</h3><p>Incluyen θc = 15.7° ± 0.6° (tres mediciones) y, a 30°, la diferencia entre sus dos tomas. A 45° y 60° hay una sola toma, sin medida de repetición.</p></article>
       </div>
     </section>
 
@@ -198,8 +198,8 @@
       <h2>Comprender lo<br><em>invisible.</em></h2>
       <ul class="concl">
         <li>El modelo lineal describe bien el caso de 30°, donde la velocidad se mantiene casi constante (τ ≈ 70 ms).</li>
-        <li>La velocidad ajustada crece con el ángulo: ≈ 0.18, 0.39 y 0.51 m/s.</li>
-        <li>b promedio ≈ 0.027 kg/s, con los tres ángulos a 6% o menos; a 45° y 60° es orientativo porque la velocidad baja al final.</li>
+        <li>La velocidad ajustada crece con el ángulo: ≈ 0.18, 0.35 y 0.51 m/s.</li>
+        <li>b promedio ≈ 0.028 kg/s, con los tres ángulos a 2% o menos; a 45° y 60° es orientativo porque la velocidad baja al final.</li>
       </ul>
       <p class="team-line">Camila · Miguel · Villeda</p>
       <span class="closing-mark">FOUCAULT / PROYECTO EDO · NOVIEMBRE 2026</span>

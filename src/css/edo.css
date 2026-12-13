@@ -108,3 +108,6 @@ output{color:var(--color-orange-deep);font-weight:600}
 .pres .pr-ic{flex:1 1 30%}
 }
 .three-hint{bottom:12px!important}@media(max-width:1050px){.three-hint{bottom:8px!important}}
+
+/* los controles ocultos del modo presentación no deben mostrarse */
+.pres [hidden]{display:none!important}

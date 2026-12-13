@@ -1,12 +1,14 @@
 """Genera data.js y results.js a partir de las tomas de Tracker en ../tomas.
 Uso: python3 -I fit.py   (desde site/analysis)
 v_T = pendiente de x(t) para t >= 0.5 s. b = m*A/v_T. La toma 30.3 se excluye
-(exportada con dt = 0.1 s, no concuerda con las otras)."""
+(exportada con dt = 0.1 s, no concuerda con las otras).
+A 45 y 60 se usan las tomas grabadas con tripode (45.4 y 60.4). Las anteriores
+(45.1-45.3, 60.1-60.3) quedan en ../tomas como comparacion: b = 0.0255 y 0.0278."""
 import json, math
 import numpy as np
 g=9.81; M=0.002; TH=[15,16,16]                     # tres mediciones de theta_c (nivel del iPhone)
 THC=float(np.mean(TH)); U=float(np.std(TH,ddof=1)); T0=0.5
-TAKES={30:['30.1','30.2'],45:['45.1','45.2','45.3'],60:['60.1','60.2','60.3']}
+TAKES={30:['30.1','30.2'],45:['45.4'],60:['60.4']}
 def A(a,thc=THC): t=math.radians(a); return g*(math.sin(t)-math.tan(math.radians(thc))*math.cos(t))
 def load(k):
     r=[l.split()[:3] for l in open(f'../tomas/{k}.txt').read().splitlines()[2:]]
@@ -23,7 +25,7 @@ for a,keys in TAKES.items():
         s=t>=T0; vts.append(np.polyfit(t[s],x[s],1)[0])
         e=x>=x[-1]-0.2; ends.append(np.polyfit(t[e],x[e],1)[0])
     bs=[M*A(a)/v for v in vts]; b=float(np.mean(bs))
-    ub_t=float(np.std(bs,ddof=1)); ub_th=b*abs(A(a,THC-U)-A(a,THC+U))/2/A(a)
+    ub_t=float(np.std(bs,ddof=1)) if len(bs)>1 else 0.0; ub_th=b*abs(A(a,THC-U)-A(a,THC+U))/2/A(a)
     tau=M/b; vT=A(a)*tau
     res=tot=0; fps=[]
     for q in T:
