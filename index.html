@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <link rel="stylesheet" href="design-system/tokens.css">
-  <link rel="stylesheet" href="src/css/main.css">
-  <link rel="stylesheet" href="src/css/edo.css">
+  <link rel="stylesheet" href="src/css/main.css?v=3">
+  <link rel="stylesheet" href="src/css/edo.css?v=3">
 </head>
 <body>
   <aside class="side-nav" aria-label="Navegación de capítulos">
@@ -70,12 +70,9 @@
         <div class="annotation"><span class="annotation-dot"></span><span>DATOS DEL MONTAJE</span></div>
       </div>
       <div class="visual-panel magnetic-panel">
-        <div class="stage-fill" id="field3d" role="img" aria-label="Campo magnético 3D de un imán con partículas siguiendo las líneas de campo. Arrastra para rotar."></div>
-        <div class="vp-chips"><span>θc = 15.7°</span><span id="mu-chip">μk = 0.280</span><span>m = 2 g</span><span>30° · 45° · 60°</span></div>
-        <div class="visual-caption">CAMPO MAGNÉTICO 3D <span>ARRASTRA PARA ROTAR</span></div>
         <div class="mx" id="mx" data-view="video">
           <div class="mx-bar">
-            <div class="seg" role="group" aria-label="Qué mostrar"><button data-mx="video" class="on">Video</button><button data-mx="tracker">Tracker</button><button data-mx="campo">Campo 3D</button></div>
+            <div class="seg" role="group" aria-label="Qué mostrar"><button data-mx="video" class="on">Video</button><button data-mx="tracker">Tracker</button></div>
             <div class="seg" id="mx-takes" role="group" aria-label="Toma"></div>
           </div>
           <video id="mx-video" muted loop playsinline controls preload="metadata" aria-label="Video del experimento"></video>
@@ -258,11 +255,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="data.js"></script>
-  <script src="results.js"></script>
-  <script src="live-data.js"></script>
-  <script src="src/js/live.js"></script>
-  <script src="src/js/media.js"></script>
-  <script type="module" src="src/js/main.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="results.js?v=3"></script>
+  <script src="live-data.js?v=3"></script>
+  <script src="src/js/live.js?v=3"></script>
+  <script src="src/js/media.js?v=3"></script>
+  <script type="module" src="src/js/main.js?v=3"></script>
 </body>
 </html>

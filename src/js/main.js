@@ -1,5 +1,5 @@
 // FOUCAULT — interacción y narrativa visual (adaptado al proyecto EDO)
-import { initField, initInduccion, initForces, initCompare } from "./scenes.js";
+import { initInduccion, initForces, initCompare } from "./scenes.js?v=3";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const R = window.RESULTS, D = window.DATA;
@@ -133,7 +133,6 @@ const run = (name, fn) => fn().catch(e => { console.warn("3D", name, e); });
 let EDO3D = {}, FORCES = {};
 const byId = id => document.getElementById(id);
 function build3d() {
-  run("campo", async () => { await initField(byId("field3d")); });
   run("induccion", async () => { EDO3D = await initInduccion(byId("three-stage"), { t: byId("h-t"), v: byId("h-v"), x: byId("h-x") }); $$("[data-a3]").forEach(b => b.addEventListener("click", () => EDO3D.setAngle(+b.dataset.a3))); });
   run("fuerzas", async () => {
     const f = n => byId("fl-" + n), mN = x => (x * 1000).toFixed(2) + " mN";
@@ -148,7 +147,7 @@ const idle = { t: 0 };
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("#pres")) idle.t = Date.now(); }, { passive: true }));
 const ANG = [30, 45, 60];
 const CYC = {
-  magnetismo: { n: 3, ms: 9000, fn: i => window.EDO_MEDIA?.(["video", "tracker", "campo"][i]) },
+  magnetismo: { n: 2, ms: 12000, fn: i => window.EDO_MEDIA?.(["video", "tracker"][i]) },
   video: { n: 3, ms: 14000, fn: i => window.EDO_PLAY?.([30, 45, 60][i]) },
   induccion: { n: 3, ms: 9000, fn: i => EDO3D.setAngle?.(ANG[i]) },
   fuerzas: { n: 3, ms: 10000, fn: i => FORCES.setAngle?.(ANG[i]) },
