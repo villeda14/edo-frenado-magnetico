@@ -24,9 +24,9 @@
       <a class="nav-link active" href="#inicio"><i></i>Inicio</a>
       <a class="nav-link" href="#magnetismo"><i></i>Experimento</a>
       <a class="nav-link" href="#induccion"><i></i>Inducción</a>
+      <a class="nav-link" href="#video"><i></i>Video</a>
       <a class="nav-link" href="#fuerzas"><i></i>Fuerzas</a>
       <a class="nav-link" href="#modelo"><i></i>Modelo</a>
-      <a class="nav-link" href="#video"><i></i>Video</a>
       <a class="nav-link" href="#experimento"><i></i>Gráficas</a>
       <a class="nav-link" href="#comparar"><i></i>Comparación</a>
       <a class="nav-link" href="#resultados"><i></i>Resultados</a>
@@ -73,6 +73,14 @@
         <div class="stage-fill" id="field3d" role="img" aria-label="Campo magnético 3D de un imán con partículas siguiendo las líneas de campo. Arrastra para rotar."></div>
         <div class="vp-chips"><span>θc = 15.7°</span><span id="mu-chip">μk = 0.280</span><span>m = 2 g</span><span>30° · 45° · 60°</span></div>
         <div class="visual-caption">CAMPO MAGNÉTICO 3D <span>ARRASTRA PARA ROTAR</span></div>
+        <div class="mx" id="mx" data-view="video">
+          <div class="mx-bar">
+            <div class="seg" role="group" aria-label="Qué mostrar"><button data-mx="video" class="on">Video</button><button data-mx="tracker">Tracker</button><button data-mx="campo">Campo 3D</button></div>
+            <div class="seg" id="mx-takes" role="group" aria-label="Toma"></div>
+          </div>
+          <video id="mx-video" muted loop playsinline controls preload="metadata" aria-label="Video del experimento"></video>
+          <a id="mx-link" target="_blank" rel="noopener" title="Abrir la captura completa"><img id="mx-img" alt="Captura de Tracker"></a>
+        </div>
       </div>
     </section>
 
@@ -93,6 +101,36 @@
         <span class="callout-number">θ</span>
         <div><b>Elige el ángulo</b>
           <div class="seg dark" role="group" aria-label="Ángulo de la simulación 3D"><button data-a3="30">30°</button><button data-a3="45" class="on">45°</button><button data-a3="60">60°</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene chart-scene live-scene" id="video">
+      <div class="section-copy">
+        <p class="chapter">EXPERIMENTO EN VIDEO</p>
+        <h2>Seguimiento<br><em>en vivo.</em></h2>
+        <p class="body-copy">Datos de Tracker de las tomas 30.1, 45.1 y 60.3 superpuestos sobre su video. Las tomas 45.1 y 60.3 son de referencia: <span class="m">b</span> a 45° y 60° se midió con 45.4 y 60.4, que no tienen video. La curva del modelo se muestra solo a 30°.</p>
+        <div class="photo-grid">
+          <figure><img src="assets/fotos/riel.jpg" alt="Riel de aluminio del experimento" loading="lazy"><figcaption>Riel</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_30.jpg" alt="Montaje a 30 grados" loading="lazy"><figcaption>30°</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_45.jpg" alt="Montaje a 45 grados" loading="lazy"><figcaption>45°</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_60.jpg" alt="Montaje a 60 grados" loading="lazy"><figcaption>60°</figcaption></figure>
+        </div>
+      </div>
+      <div class="chart-card live-card">
+        <div class="live-bar">
+          <div class="seg" role="group" aria-label="Ángulo del video"><button data-lv="30" class="on">30°</button><button data-lv="45">45°</button><button data-lv="60">60°</button></div>
+          <div class="seg" role="group" aria-label="Velocidad de reproducción"><button data-rate="0.25">0.25×</button><button data-rate="0.5" class="on">0.5×</button><button data-rate="1">1×</button></div>
+          <button class="mini-btn" id="lv-play">▶ Reproducir</button>
+        </div>
+        <div class="live-body">
+          <canvas id="lv-canvas" width="464" height="832" aria-label="Video del imán con la posición medida en Tracker"></canvas>
+          <div class="live-side">
+            <span class="micro-label" id="lv-take">TOMA 30.1</span>
+            <div class="live-read"><div><small>t</small><b id="lv-t">—</b></div><div><small>x</small><b id="lv-x">—</b></div><div><small>v</small><b id="lv-v">—</b></div></div>
+            <canvas id="lv-graph" width="520" height="240" aria-label="Posición contra tiempo: Tracker y modelo"></canvas>
+            <p class="disclaimer">Puntos: x de Tracker desde el punto de partida. Línea (30°): modelo EDO con el b medido. v: pendiente local de 7 puntos.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -131,36 +169,6 @@
         <div class="step-pane"><h3>Variación de parámetros</h3><p>Proponemos <span class="m">v_l=z\,e^{-\frac{b}{m}t}</span> y sustituimos:</p><div class="eqbox"><span class="m">z'=g(\sin\theta-\mu_k\cos\theta)\,e^{\frac{b}{m}t}</span></div><div class="eqbox"><span class="m">z=g(\sin\theta-\mu_k\cos\theta)\left(\dfrac{m}{b}e^{\frac{b}{m}t}+c\right)</span></div></div>
         <div class="step-pane"><h3>Velocidad</h3><p>Al multiplicar:</p><div class="eqbox"><span class="m">v(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}+C\,e^{-\frac{b}{m}t}</span></div><p>Con <span class="m">v(0)=v_0</span>:</p><div class="eqbox"><span class="m">C=v_0-\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}</span></div><p>Como <span class="m">v_0=0</span>:</p><div class="eqbox"><span class="m">v(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}\left(1-e^{-\frac{b}{m}t}\right)</span></div></div>
         <div class="step-pane"><h3>Posición</h3><p>Integramos <span class="m">v(t)</span>:</p><div class="eqbox"><span class="m">x(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}\,t-\dfrac{Cm}{b}e^{-\frac{b}{m}t}+C_2</span></div><p>Con <span class="m">x(0)=x_0</span>:</p><div class="eqbox"><span class="m">C_2=\dfrac{Cm}{b}+x_0</span></div><p>Con <span class="m">x_0=0,\ v_0=0</span>:</p><div class="eqbox"><span class="m">x(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}\left[t-\dfrac mb\left(1-e^{-\frac{b}{m}t}\right)\right]</span></div></div>
-      </div>
-    </section>
-
-    <section class="scene chart-scene live-scene" id="video">
-      <div class="section-copy">
-        <p class="chapter">EXPERIMENTO EN VIDEO</p>
-        <h2>Seguimiento<br><em>en vivo.</em></h2>
-        <p class="body-copy">Datos de Tracker de las tomas 30.1, 45.1 y 60.3 superpuestos sobre su video. Las tomas 45.1 y 60.3 son de referencia: <span class="m">b</span> a 45° y 60° se midió con 45.4 y 60.4, que no tienen video. La curva del modelo se muestra solo a 30°.</p>
-        <div class="photo-grid">
-          <figure><img src="assets/fotos/riel.jpg" alt="Riel de aluminio del experimento" loading="lazy"><figcaption>Riel</figcaption></figure>
-          <figure><img src="assets/fotos/montaje_30.jpg" alt="Montaje a 30 grados" loading="lazy"><figcaption>30°</figcaption></figure>
-          <figure><img src="assets/fotos/montaje_45.jpg" alt="Montaje a 45 grados" loading="lazy"><figcaption>45°</figcaption></figure>
-          <figure><img src="assets/fotos/montaje_60.jpg" alt="Montaje a 60 grados" loading="lazy"><figcaption>60°</figcaption></figure>
-        </div>
-      </div>
-      <div class="chart-card live-card">
-        <div class="live-bar">
-          <div class="seg" role="group" aria-label="Ángulo del video"><button data-lv="30" class="on">30°</button><button data-lv="45">45°</button><button data-lv="60">60°</button></div>
-          <div class="seg" role="group" aria-label="Velocidad de reproducción"><button data-rate="0.25">0.25×</button><button data-rate="0.5" class="on">0.5×</button><button data-rate="1">1×</button></div>
-          <button class="mini-btn" id="lv-play">▶ Reproducir</button>
-        </div>
-        <div class="live-body">
-          <canvas id="lv-canvas" width="464" height="832" aria-label="Video del imán con la posición medida en Tracker"></canvas>
-          <div class="live-side">
-            <span class="micro-label" id="lv-take">TOMA 30.1</span>
-            <div class="live-read"><div><small>t</small><b id="lv-t">—</b></div><div><small>x</small><b id="lv-x">—</b></div><div><small>v</small><b id="lv-v">—</b></div></div>
-            <canvas id="lv-graph" width="520" height="240" aria-label="Posición contra tiempo: Tracker y modelo"></canvas>
-            <p class="disclaimer">Puntos: x de Tracker desde el punto de partida. Línea (30°): modelo EDO con el b medido. v: pendiente local de 7 puntos.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -254,6 +262,7 @@
   <script src="results.js"></script>
   <script src="live-data.js"></script>
   <script src="src/js/live.js"></script>
+  <script src="src/js/media.js"></script>
   <script type="module" src="src/js/main.js"></script>
 </body>
 </html>

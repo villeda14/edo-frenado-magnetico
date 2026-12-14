@@ -138,3 +138,14 @@ output{color:var(--color-orange-deep);font-weight:600}
 .live-read div{background:#f7f5f1;border-radius:10px;padding:8px 10px}.live-read small{display:block;font:600 11px var(--font-body);color:#66615b}.live-read b{font:700 16px var(--font-body);font-variant-numeric:tabular-nums}
 @media(max-width:1200px){.live-scene{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.live-body{flex-direction:column}#lv-canvas{height:520px}.live-side{width:100%}}
+
+/* montaje: video y Tracker sobre el campo 3D */
+.mx{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:12px;padding:16px;background:#e9e5de}
+.mx-bar{display:flex;flex-wrap:wrap;gap:10px}
+.mx video,.mx a{flex:1;min-height:0;width:100%}
+.mx video{object-fit:contain;background:#171717;border-radius:10px}
+.mx a img{width:100%;height:100%;object-fit:contain;display:block}
+.mx[data-view="video"] a,.mx[data-view="tracker"] video{display:none}
+.mx[data-view="campo"]{inset:0 0 auto;background:transparent}
+.mx[data-view="campo"] video,.mx[data-view="campo"] a,.mx[data-view="campo"] #mx-takes{display:none}
+@media(min-width:1051px){#magnetismo{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:3vw}}
