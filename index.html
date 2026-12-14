@@ -26,6 +26,7 @@
       <a class="nav-link" href="#induccion"><i></i>Inducción</a>
       <a class="nav-link" href="#fuerzas"><i></i>Fuerzas</a>
       <a class="nav-link" href="#modelo"><i></i>Modelo</a>
+      <a class="nav-link" href="#video"><i></i>Video</a>
       <a class="nav-link" href="#experimento"><i></i>Gráficas</a>
       <a class="nav-link" href="#comparar"><i></i>Comparación</a>
       <a class="nav-link" href="#resultados"><i></i>Resultados</a>
@@ -119,17 +120,47 @@
         <p class="chapter">04 / EL MODELO</p>
         <h2>EDO lineal<br><em>de primer orden.</em></h2>
         
-        <p class="body-copy">Forma estándar <span class="m">v'+kv=A</span>, con <span class="m">k=b/m</span>. Solución <span class="m">v=v_h+v_p</span>; existencia y unicidad garantizadas porque <span class="m">k</span> y <span class="m">A</span> son constantes.</p><table class="tech"><thead><tr><th>θ</th><th>A (m/s²)</th><th>τ (ms)</th><th>3τ (ms)</th></tr></thead><tbody><tr><td>30°</td><td>2.52</td><td>70</td><td>211</td></tr><tr><td>45°</td><td>4.99</td><td>70</td><td>210</td></tr><tr><td>60°</td><td>7.12</td><td>72</td><td>214</td></tr></tbody></table>
+        <p class="body-copy">Forma estándar <span class="m">v'+\frac{b}{m}v=g(\sin\theta-\mu_k\cos\theta)</span>. Solución <span class="m">v=v_h+v_p</span>; existencia y unicidad garantizadas porque los coeficientes son constantes.</p><table class="tech"><thead><tr><th>θ</th><th>g(sinθ − μk cosθ) (m/s²)</th><th>τ (ms)</th><th>3τ (ms)</th></tr></thead><tbody><tr><td>30°</td><td>2.52</td><td>70</td><td>211</td></tr><tr><td>45°</td><td>4.99</td><td>70</td><td>210</td></tr><tr><td>60°</td><td>7.12</td><td>72</td><td>214</td></tr></tbody></table>
       </div>
       <div class="chart-card steps-card">
         <div class="seg" role="tablist" aria-label="Pasos de la solución">
           <button role="tab" class="on" data-step="0">1 · Fuerzas</button><button role="tab" data-step="1">2 · Homogénea</button><button role="tab" data-step="2">3 · Lagrange</button><button role="tab" data-step="3">4 · v(t)</button><button role="tab" data-step="4">5 · x(t)</button>
         </div>
-        <div class="step-pane on"><h3>Planteamiento</h3><p>Sobre el imán actúan el peso, la fricción cinética <span class="m">\mu_k mg\cos\theta</span> y el freno magnético <span class="m">bv</span>.</p><div class="eqbox"><span class="m">m\dfrac{dv}{dt}+bv=mg(\sin\theta-\mu_k\cos\theta)</span></div><p>Con <span class="m">k=b/m</span> y <span class="m">A=g(\sin\theta-\mu_k\cos\theta)</span>: <span class="m">v'+kv=A</span>, <span class="m">v(0)=0</span>.</p></div>
-        <div class="step-pane"><h3>Solución homogénea</h3><p>Resolvemos <span class="m">v_h'+kv_h=0</span> por variables separables. Es el <b>estado transitorio</b>.</p><div class="eqbox"><span class="m">v_h(t)=C\,e^{-kt},\qquad \tau=\dfrac1k=\dfrac mb</span></div><p>τ dice qué tan rápido se apaga.</p></div>
-        <div class="step-pane"><h3>Variación de parámetros</h3><p>Proponemos <span class="m">v=C(t)e^{-kt}</span> y sustituimos en la EDO:</p><div class="eqbox"><span class="m">C'(t)=Ae^{kt}\ \Rightarrow\ C(t)=\dfrac Ak e^{kt}+C_1</span></div><p>Entonces <span class="m">v(t)=\dfrac Ak+C_1e^{-kt}</span>. La parte <span class="m">v_p=A/k</span> es el <b>estado estacionario</b>.</p></div>
-        <div class="step-pane"><h3>Velocidad</h3><p>Con <span class="m">v(0)=0</span> sale <span class="m">C_1=-A/k</span>:</p><div class="eqbox"><span class="m">v(t)=v_T\left(1-e^{-t/\tau}\right),\quad v_T=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}</span></div><p>De aquí despejamos <span class="m">b=mA/v_T</span> con la velocidad terminal medida.</p></div>
-        <div class="step-pane"><h3>Posición</h3><p>Integramos con <span class="m">x(0)=0</span>:</p><div class="eqbox"><span class="m">x(t)=v_T\,t-v_T\tau\left(1-e^{-t/\tau}\right)</span></div><p>Para <span class="m">t\gg\tau</span> el movimiento es casi uniforme: <span class="m">x\approx v_T(t-\tau)</span>.</p></div>
+        <div class="step-pane on"><h3>Planteamiento</h3><p>Sobre el imán actúan el peso, la fricción cinética <span class="m">\mu_k mg\cos\theta</span> y el freno magnético <span class="m">bv</span>.</p><div class="eqbox"><span class="m">m\dfrac{dv}{dt}+bv=mg(\sin\theta-\mu_k\cos\theta)</span></div><p>Se divide entre <span class="m">m</span>, con <span class="m">v(0)=0</span>.</p></div>
+        <div class="step-pane"><h3>Solución homogénea</h3><p>Resolvemos <span class="m">v'+\frac{b}{m}v=0</span> por variables separables.</p><div class="eqbox"><span class="m">\ln|v|=-\dfrac{b}{m}t+c\ \Rightarrow\ v=c\,e^{-\frac{b}{m}t}</span></div><p>Es el <b>estado transitorio</b>; <span class="m">\tau=\dfrac mb</span>.</p></div>
+        <div class="step-pane"><h3>Variación de parámetros</h3><p>Proponemos <span class="m">v_l=z\,e^{-\frac{b}{m}t}</span> y sustituimos:</p><div class="eqbox"><span class="m">z'=g(\sin\theta-\mu_k\cos\theta)\,e^{\frac{b}{m}t}</span></div><div class="eqbox"><span class="m">z=g(\sin\theta-\mu_k\cos\theta)\left(\dfrac{m}{b}e^{\frac{b}{m}t}+c\right)</span></div></div>
+        <div class="step-pane"><h3>Velocidad</h3><p>Al multiplicar:</p><div class="eqbox"><span class="m">v(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}+C\,e^{-\frac{b}{m}t}</span></div><p>Con <span class="m">v(0)=v_0</span>:</p><div class="eqbox"><span class="m">C=v_0-\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}</span></div><p>Como <span class="m">v_0=0</span>:</p><div class="eqbox"><span class="m">v(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}\left(1-e^{-\frac{b}{m}t}\right)</span></div></div>
+        <div class="step-pane"><h3>Posición</h3><p>Integramos <span class="m">v(t)</span>:</p><div class="eqbox"><span class="m">x(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}\,t-\dfrac{Cm}{b}e^{-\frac{b}{m}t}+C_2</span></div><p>Con <span class="m">x(0)=x_0</span>:</p><div class="eqbox"><span class="m">C_2=\dfrac{Cm}{b}+x_0</span></div><p>Con <span class="m">x_0=0,\ v_0=0</span>:</p><div class="eqbox"><span class="m">x(t)=\dfrac{mg(\sin\theta-\mu_k\cos\theta)}{b}\left[t-\dfrac mb\left(1-e^{-\frac{b}{m}t}\right)\right]</span></div></div>
+      </div>
+    </section>
+
+    <section class="scene chart-scene live-scene" id="video">
+      <div class="section-copy">
+        <p class="chapter">EXPERIMENTO EN VIDEO</p>
+        <h2>Seguimiento<br><em>en vivo.</em></h2>
+        <p class="body-copy">Datos de Tracker de las tomas 30.1, 45.1 y 60.3 superpuestos sobre su video. Las tomas 45.1 y 60.3 son de referencia: <span class="m">b</span> a 45° y 60° se midió con 45.4 y 60.4, que no tienen video. La curva del modelo se muestra solo a 30°.</p>
+        <div class="photo-grid">
+          <figure><img src="assets/fotos/riel.jpg" alt="Riel de aluminio del experimento" loading="lazy"><figcaption>Riel</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_30.jpg" alt="Montaje a 30 grados" loading="lazy"><figcaption>30°</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_45.jpg" alt="Montaje a 45 grados" loading="lazy"><figcaption>45°</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_60.jpg" alt="Montaje a 60 grados" loading="lazy"><figcaption>60°</figcaption></figure>
+        </div>
+      </div>
+      <div class="chart-card live-card">
+        <div class="live-bar">
+          <div class="seg" role="group" aria-label="Ángulo del video"><button data-lv="30" class="on">30°</button><button data-lv="45">45°</button><button data-lv="60">60°</button></div>
+          <div class="seg" role="group" aria-label="Velocidad de reproducción"><button data-rate="0.25">0.25×</button><button data-rate="0.5" class="on">0.5×</button><button data-rate="1">1×</button></div>
+          <button class="mini-btn" id="lv-play">▶ Reproducir</button>
+        </div>
+        <div class="live-body">
+          <canvas id="lv-canvas" width="464" height="832" aria-label="Video del imán con la posición medida en Tracker"></canvas>
+          <div class="live-side">
+            <span class="micro-label" id="lv-take">TOMA 30.1</span>
+            <div class="live-read"><div><small>t</small><b id="lv-t">—</b></div><div><small>x</small><b id="lv-x">—</b></div><div><small>v</small><b id="lv-v">—</b></div></div>
+            <canvas id="lv-graph" width="520" height="240" aria-label="Posición contra tiempo: Tracker y modelo"></canvas>
+            <p class="disclaimer">Puntos: x de Tracker desde el punto de partida. Línea (30°): modelo EDO con el b medido. v: pendiente local de 7 puntos.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -221,6 +252,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="data.js"></script>
   <script src="results.js"></script>
+  <script src="live-data.js"></script>
+  <script src="src/js/live.js"></script>
   <script type="module" src="src/js/main.js"></script>
 </body>
 </html>

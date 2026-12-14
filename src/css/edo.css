@@ -121,3 +121,20 @@ output{color:var(--color-orange-deep);font-weight:600}
 #magnetismo h2,#induccion h2,#fuerzas h2,#modelo h2{font-size:clamp(30px,3.4vw,50px);line-height:1.05}
 #magnetismo .tech{margin:8px 0;line-height:1.2}
 #magnetismo .tech td,#magnetismo .tech th{padding:4px 10px}
+
+/* video con seguimiento */
+.live-scene{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:3vw}
+.live-scene .section-copy h2{font-size:clamp(2.4rem,3.4vw,3.6rem)}
+.live-scene .live-card{min-width:0}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.photo-grid figure{margin:0}.photo-grid img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block}
+.photo-grid figcaption{font:600 11px var(--font-body);color:var(--color-graphite);margin-top:4px}
+.live-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.live-body{display:flex;gap:20px;align-items:flex-start}
+#lv-canvas{height:min(66vh,640px);aspect-ratio:464/832;border-radius:12px;background:#171717;flex:none}
+.live-side{flex:1;min-width:0}
+#lv-graph{width:100%;height:auto}
+.live-read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.live-read div{background:#f7f5f1;border-radius:10px;padding:8px 10px}.live-read small{display:block;font:600 11px var(--font-body);color:#66615b}.live-read b{font:700 16px var(--font-body);font-variant-numeric:tabular-nums}
+@media(max-width:1200px){.live-scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.live-body{flex-direction:column}#lv-canvas{height:520px}.live-side{width:100%}}
