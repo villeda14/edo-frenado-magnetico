@@ -7,7 +7,7 @@
   const G = 9.81, M = 0.002, MU = Math.tan(15.7 * Math.PI / 180);
   const B = { 30: 0.02843, 45: 0.02847, 60: 0.02802 };
   const vid = document.createElement("video"); vid.muted = true; vid.playsInline = true; vid.preload = "auto";
-  let ang = 30, d, rate = 0.5;
+  let ang = 30, d, rate = 1;
 
   const slope = i => { // v: pendiente local de 7 puntos
     const s = d.data.slice(Math.max(0, i - 3), i + 4), mt = s.reduce((a, p) => a + p[0], 0) / s.length, mx = s.reduce((a, p) => a + p[1], 0) / s.length;
@@ -55,7 +55,7 @@
   }
 
   function load(a, play) {
-    ang = a; d = L[a]; vid.src = d.src; vid.load();
+    ang = a; d = L[a]; vid.src = d.src + "?v=5"; vid.load();
     vid.onloadeddata = () => { vid.playbackRate = rate; draw(); if (play) vid.play().catch(() => {}); };
     $("lv-take").textContent = "TOMA " + d.take;
     document.querySelectorAll("[data-lv]").forEach(x => x.classList.toggle("on", +x.dataset.lv === a));
@@ -74,4 +74,5 @@
   window.EDO_LIVE_VIEW = on => on ? auto() : vid.pause();
   window.EDO_PLAY = a => load(a, true);
   load(30, false); loop();
+  addEventListener("load", () => [45, 60].forEach(a => fetch(L[a].src + "?v=5").catch(() => {}))); // precarga
 })();

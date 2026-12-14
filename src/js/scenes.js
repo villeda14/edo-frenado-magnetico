@@ -81,7 +81,7 @@ export async function initField(el) {
 
 /* ---------- 2. Descenso inmersivo (fondo completo) ---------- */
 export async function initInduccion(el, hud) {
-  const S = await makeStage(el, { fov: 38, cam: [1.4, 1.1, 5.0], look: [0, -.2, 0], sway: .45 }), { THREE } = S, M = mats(THREE), { R, model, accel, M0, MU } = E();
+  const S = await makeStage(el, { fov: 38, cam: [1.7, 1.3, 6.3], look: [0, -.2, 0], sway: .45 }), { THREE } = S, M = mats(THREE), { R, model, accel, M0, MU } = E();
   const { ramp, ticks, L } = makeRamp(THREE, M); S.world.add(ramp);
   const mg = makeMagnet(THREE, M); ramp.add(mg.g);
   const eddies = [0, 1, 2].map(i => { const e = new THREE.Mesh(new THREE.TorusGeometry(.28 + i * .2, .012, 8, 80), new THREE.MeshBasicMaterial({ color: 0xf36f0b, transparent: true, opacity: .5 })); e.rotation.x = Math.PI / 2; e.position.y = .012; ramp.add(e); return e; });
@@ -93,7 +93,7 @@ export async function initInduccion(el, hud) {
   const place = () => { const w = S.w || 1000; S.offset.set(w > 1050 ? 1.5 : 0, 0, 0); };
   S.onResize = place; place();
   function setAngle(a) {
-    st.a = a; const th = a * Math.PI / 180; ramp.rotation.z = -th; ramp.position.set(0, (L / 2) * Math.sin(th) - .9, 0); grid.position.y = -1.0;
+    st.a = a; const th = a * Math.PI / 180; ramp.rotation.z = -th; ramp.position.set(0, -.15, 0); grid.position.y = -(L / 2) * Math.sin(th) - .3;
     md = model(M0, R[a].b, accel(a)); tEnd = solveEnd(md); st.t = 0; st.hold = 0;
     document.querySelectorAll("[data-a3]").forEach(b => b.classList.toggle("on", +b.dataset.a3 === a));
   }

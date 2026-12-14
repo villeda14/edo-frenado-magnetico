@@ -1,5 +1,5 @@
 // FOUCAULT — interacción y narrativa visual (adaptado al proyecto EDO)
-import { initInduccion, initForces, initCompare } from "./scenes.js?v=3";
+import { initInduccion, initForces, initCompare } from "./scenes.js?v=6";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const R = window.RESULTS, D = window.DATA;
@@ -20,14 +20,11 @@ sections.forEach(s => navObs.observe(s));
 if (window.gsap && window.ScrollTrigger && !reduceMotion) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray(".reveal").forEach((el, i) => gsap.fromTo(el, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .85, delay: i * .06, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
-  gsap.fromTo(".magnetic-photo", { scale: 1.45, xPercent: -5 }, { scale: 1.08, xPercent: 4, ease: "none", scrollTrigger: { trigger: "#magnetismo", start: "top bottom", end: "bottom top", scrub: 1 } });
-  gsap.fromTo(".field-svg", { rotate: -18, scale: .8 }, { rotate: 18, scale: 1.08, ease: "none", scrollTrigger: { trigger: "#magnetismo", start: "top bottom", end: "bottom top", scrub: 1 } });
 }
 
 /* ---------- KaTeX ---------- */
 function math() { if (!window.katex) return; $$(".m").forEach(el => { try { katex.render(el.textContent, el, { throwOnError: false }); el.classList.remove("m"); el.classList.add("mk"); } catch (e) {} }); }
 math(); addEventListener("load", math);
-$("#mu-chip").textContent = "μk = " + fmt(MU, 3);
 
 /* ---------- pasos de la EDO ---------- */
 function setStep(i) { $$("[data-step]").forEach(x => x.classList.toggle("on", +x.dataset.step === i)); $$(".step-pane").forEach((p, k) => p.classList.toggle("on", k === i)); }
