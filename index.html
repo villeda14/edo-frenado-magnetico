@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <link rel="stylesheet" href="design-system/tokens.css">
-  <link rel="stylesheet" href="src/css/main.css?v=3">
-  <link rel="stylesheet" href="src/css/edo.css?v=3">
+  <link rel="stylesheet" href="src/css/main.css?v=4">
+  <link rel="stylesheet" href="src/css/edo.css?v=4">
 </head>
 <body>
   <aside class="side-nav" aria-label="Navegación de capítulos">
@@ -24,7 +24,6 @@
       <a class="nav-link active" href="#inicio"><i></i>Inicio</a>
       <a class="nav-link" href="#magnetismo"><i></i>Experimento</a>
       <a class="nav-link" href="#induccion"><i></i>Inducción</a>
-      <a class="nav-link" href="#video"><i></i>Video</a>
       <a class="nav-link" href="#fuerzas"><i></i>Fuerzas</a>
       <a class="nav-link" href="#modelo"><i></i>Modelo</a>
       <a class="nav-link" href="#experimento"><i></i>Gráficas</a>
@@ -61,7 +60,7 @@
       <a class="scroll-cue" href="#magnetismo">Desliza para descubrir más <span>↓</span></a>
     </section>
 
-    <section class="scene split-scene" id="magnetismo">
+    <section class="scene split-scene live-scene" id="magnetismo">
       <div class="section-copy">
         <p class="chapter">01 / EL EXPERIMENTO</p>
         <h2>Montaje y<br><em>parámetros.</em></h2>
@@ -69,14 +68,35 @@
         <p class="body-copy">Fricción cinética: pieza metálica sin imán, de 2 g, a velocidad constante. <span class="m">\theta_c=15^\circ,16^\circ,16^\circ</span> (nivel de iPhone).</p><table class="tech"><thead><tr><th>Parámetro</th><th>Valor</th></tr></thead><tbody><tr><td><span class="m">m</span></td><td>2 g</td></tr><tr><td><span class="m">\theta_c</span></td><td>15.7° ± 0.6°</td></tr><tr><td><span class="m">\mu_k=\tan\theta_c</span></td><td>0.280 ± 0.011</td></tr><tr><td><span class="m">\theta</span></td><td>30°, 45°, 60°</td></tr><tr><td>Muestreo</td><td>≈ 60 fps</td></tr></tbody></table>
         <div class="annotation"><span class="annotation-dot"></span><span>DATOS DEL MONTAJE</span></div>
       </div>
-      <div class="visual-panel magnetic-panel">
-        <div class="mx" id="mx" data-view="video">
-          <div class="mx-bar">
-            <div class="seg" role="group" aria-label="Qué mostrar"><button data-mx="video" class="on">Video</button><button data-mx="tracker">Tracker</button></div>
-            <div class="seg" id="mx-takes" role="group" aria-label="Toma"></div>
+      <div class="chart-card live-card" data-view="live">
+        <div class="seg mx-views" role="group" aria-label="Qué mostrar"><button data-mx="live" class="on">En vivo</button><button data-mx="tracker">Tracker</button><button data-mx="fotos">Fotos</button></div>
+        <div class="mx-pane" data-pane="live">
+        <div class="live-bar">
+          <div class="seg" role="group" aria-label="Ángulo del video"><button data-lv="30" class="on">30°</button><button data-lv="45">45°</button><button data-lv="60">60°</button></div>
+          <div class="seg" role="group" aria-label="Velocidad de reproducción"><button data-rate="0.25">0.25×</button><button data-rate="0.5" class="on">0.5×</button><button data-rate="1">1×</button></div>
+          <button class="mini-btn" id="lv-play">▶ Reproducir</button>
+        </div>
+        <div class="live-body">
+          <canvas id="lv-canvas" width="464" height="832" aria-label="Video del imán con la posición medida en Tracker"></canvas>
+          <div class="live-side">
+            <span class="micro-label" id="lv-take">TOMA 30.1</span>
+            <div class="live-read"><div><small>t</small><b id="lv-t">—</b></div><div><small>x</small><b id="lv-x">—</b></div><div><small>v</small><b id="lv-v">—</b></div></div>
+            <canvas id="lv-graph" width="520" height="240" aria-label="Posición contra tiempo: Tracker y modelo"></canvas>
+            <p class="disclaimer">Puntos: x de Tracker desde el punto de partida. Línea (30°): modelo EDO con el b medido. 45.1 y 60.3 son tomas de referencia; b a 45° y 60° sale de 45.4 y 60.4. v: pendiente local de 7 puntos.</p>
           </div>
-          <video id="mx-video" muted loop playsinline controls preload="metadata" aria-label="Video del experimento"></video>
+        </div>
+        </div>
+        <div class="mx-pane" data-pane="tracker">
+          <div class="seg" id="mx-takes" role="group" aria-label="Toma"></div>
           <a id="mx-link" target="_blank" rel="noopener" title="Abrir la captura completa"><img id="mx-img" alt="Captura de Tracker"></a>
+        </div>
+        <div class="mx-pane" data-pane="fotos">
+        <div class="photo-grid">
+          <figure><img src="assets/fotos/riel.jpg" alt="Riel de aluminio del experimento" loading="lazy"><figcaption>Riel</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_30.jpg" alt="Montaje a 30 grados" loading="lazy"><figcaption>30°</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_45.jpg" alt="Montaje a 45 grados" loading="lazy"><figcaption>45°</figcaption></figure>
+          <figure><img src="assets/fotos/montaje_60.jpg" alt="Montaje a 60 grados" loading="lazy"><figcaption>60°</figcaption></figure>
+        </div>
         </div>
       </div>
     </section>
@@ -102,35 +122,6 @@
       </div>
     </section>
 
-    <section class="scene chart-scene live-scene" id="video">
-      <div class="section-copy">
-        <p class="chapter">EXPERIMENTO EN VIDEO</p>
-        <h2>Seguimiento<br><em>en vivo.</em></h2>
-        <p class="body-copy">Datos de Tracker de las tomas 30.1, 45.1 y 60.3 superpuestos sobre su video. Las tomas 45.1 y 60.3 son de referencia: <span class="m">b</span> a 45° y 60° se midió con 45.4 y 60.4, que no tienen video. La curva del modelo se muestra solo a 30°.</p>
-        <div class="photo-grid">
-          <figure><img src="assets/fotos/riel.jpg" alt="Riel de aluminio del experimento" loading="lazy"><figcaption>Riel</figcaption></figure>
-          <figure><img src="assets/fotos/montaje_30.jpg" alt="Montaje a 30 grados" loading="lazy"><figcaption>30°</figcaption></figure>
-          <figure><img src="assets/fotos/montaje_45.jpg" alt="Montaje a 45 grados" loading="lazy"><figcaption>45°</figcaption></figure>
-          <figure><img src="assets/fotos/montaje_60.jpg" alt="Montaje a 60 grados" loading="lazy"><figcaption>60°</figcaption></figure>
-        </div>
-      </div>
-      <div class="chart-card live-card">
-        <div class="live-bar">
-          <div class="seg" role="group" aria-label="Ángulo del video"><button data-lv="30" class="on">30°</button><button data-lv="45">45°</button><button data-lv="60">60°</button></div>
-          <div class="seg" role="group" aria-label="Velocidad de reproducción"><button data-rate="0.25">0.25×</button><button data-rate="0.5" class="on">0.5×</button><button data-rate="1">1×</button></div>
-          <button class="mini-btn" id="lv-play">▶ Reproducir</button>
-        </div>
-        <div class="live-body">
-          <canvas id="lv-canvas" width="464" height="832" aria-label="Video del imán con la posición medida en Tracker"></canvas>
-          <div class="live-side">
-            <span class="micro-label" id="lv-take">TOMA 30.1</span>
-            <div class="live-read"><div><small>t</small><b id="lv-t">—</b></div><div><small>x</small><b id="lv-x">—</b></div><div><small>v</small><b id="lv-v">—</b></div></div>
-            <canvas id="lv-graph" width="520" height="240" aria-label="Posición contra tiempo: Tracker y modelo"></canvas>
-            <p class="disclaimer">Puntos: x de Tracker desde el punto de partida. Línea (30°): modelo EDO con el b medido. v: pendiente local de 7 puntos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="scene split-scene forces-scene" id="fuerzas">
       <div class="section-copy">
@@ -255,11 +246,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=3"></script>
-  <script src="results.js?v=3"></script>
-  <script src="live-data.js?v=3"></script>
-  <script src="src/js/live.js?v=3"></script>
-  <script src="src/js/media.js?v=3"></script>
-  <script type="module" src="src/js/main.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="results.js?v=4"></script>
+  <script src="live-data.js?v=4"></script>
+  <script src="src/js/live.js?v=4"></script>
+  <script src="src/js/media.js?v=4"></script>
+  <script type="module" src="src/js/main.js?v=4"></script>
 </body>
 </html>

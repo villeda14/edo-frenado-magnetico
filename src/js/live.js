@@ -68,7 +68,10 @@
   $("lv-play").addEventListener("click", () => vid.paused ? vid.play() : vid.pause());
   document.querySelectorAll("[data-lv]").forEach(x => x.addEventListener("click", () => load(+x.dataset.lv, true)));
   document.querySelectorAll("[data-rate]").forEach(x => x.addEventListener("click", () => { rate = +x.dataset.rate; vid.playbackRate = rate; document.querySelectorAll("[data-rate]").forEach(y => y.classList.toggle("on", y === x)); }));
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (vid.paused) { vid.currentTime = 0; vid.play().catch(() => {}); } } else vid.pause(); }), { threshold: .4 }).observe($("video"));
+  const auto = () => { if (seen && $("lv-canvas").offsetParent) { vid.currentTime = 0; vid.play().catch(() => {}); } else vid.pause(); };
+  let seen = false;
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) { if (vid.paused) auto(); } else vid.pause(); }), { threshold: .4 }).observe($("magnetismo"));
+  window.EDO_LIVE_VIEW = on => on ? auto() : vid.pause();
   window.EDO_PLAY = a => load(a, true);
   load(30, false); loop();
 })();

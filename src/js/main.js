@@ -147,8 +147,7 @@ const idle = { t: 0 };
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("#pres")) idle.t = Date.now(); }, { passive: true }));
 const ANG = [30, 45, 60];
 const CYC = {
-  magnetismo: { n: 2, ms: 12000, fn: i => window.EDO_MEDIA?.(["video", "tracker"][i]) },
-  video: { n: 3, ms: 14000, fn: i => window.EDO_PLAY?.([30, 45, 60][i]) },
+  magnetismo: { n: 5, ms: 11000, fn: i => { window.EDO_MEDIA?.(i < 3 ? "live" : i === 3 ? "tracker" : "fotos"); if (i < 3) window.EDO_PLAY?.([30, 45, 60][i]); } },
   induccion: { n: 3, ms: 9000, fn: i => EDO3D.setAngle?.(ANG[i]) },
   fuerzas: { n: 3, ms: 10000, fn: i => FORCES.setAngle?.(ANG[i]) },
   modelo: { n: 5, ms: 8000, fn: setStep },
@@ -157,8 +156,8 @@ const CYC = {
 };
 // Plan de la presentación (segundos por escena y quién habla). Editable.
 const PLAN = [
-  { id: "inicio", dur: 10, who: "Camila" }, { id: "magnetismo", dur: 45, who: "Camila" }, { id: "induccion", dur: 75, who: "Camila" },
-  { id: "video", dur: 60, who: "Camila" }, { id: "fuerzas", dur: 60, who: "Miguel" }, { id: "modelo", dur: 125, who: "Miguel" }, { id: "experimento", dur: 120, who: "Villeda" },
+  { id: "inicio", dur: 10, who: "Camila" }, { id: "magnetismo", dur: 105, who: "Camila" }, { id: "induccion", dur: 75, who: "Camila" },
+  { id: "fuerzas", dur: 60, who: "Miguel" }, { id: "modelo", dur: 125, who: "Miguel" }, { id: "experimento", dur: 120, who: "Villeda" },
   { id: "comparar", dur: 50, who: "Villeda" }, { id: "resultados", dur: 75, who: "Villeda" }, { id: "cierre", dur: 40, who: "Todos" }
 ];
 let curId = "inicio";
